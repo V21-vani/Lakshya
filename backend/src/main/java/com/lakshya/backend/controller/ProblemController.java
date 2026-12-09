@@ -100,6 +100,7 @@ public class ProblemController {
     @GetMapping("/difficulty/{difficulty}")
     public ResponseEntity<List<CodingProblem>> getByDifficulty(@PathVariable String difficulty) {
         List<CodingProblem> problems = problemRepository.findByDifficulty(difficulty);
+        problems.forEach(problem -> problem.setTestCasesJson(TestCaseJson.stripHidden(problem.getTestCasesJson())));
         return ResponseEntity.ok(problems);
     }
 
