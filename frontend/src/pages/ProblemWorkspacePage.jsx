@@ -7,6 +7,7 @@ import { java } from '@codemirror/lang-java';
 import { cpp } from '@codemirror/lang-cpp';
 import { ArrowLeft, CheckCircle2, Clock, Cpu, Play, RotateCcw, Send, XCircle } from 'lucide-react';
 import { executionApi, problemsApi } from '../api/endpoints';
+import { IS_DEMO } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { LANGUAGES, parseTestCases, starterCode } from '../data/sampleData';
 import { Alert, Badge, Loader, difficultyColor } from '../components/ui';
@@ -20,6 +21,8 @@ const STATUS_LABEL = {
   COMPILATION_ERROR: { text: 'Compilation error', color: 'red' },
   TIME_LIMIT_EXCEEDED: { text: 'Time limit exceeded', color: 'amber' },
 };
+
+const DEMO_EXECUTION_NOTICE = "Live code execution isn't available in this preview build. The full app grades your code for real — see the README for how to run it locally.";
 
 function Section({ title, children }) {
   if (!children) return null;
@@ -98,6 +101,10 @@ export default function ProblemWorkspacePage() {
 
   const run = async () => {
     setNotice('');
+    if (IS_DEMO) {
+      setNotice(DEMO_EXECUTION_NOTICE);
+      return;
+    }
     if (!testCases.length) {
       setNotice('This problem has no test cases yet.');
       return;
@@ -122,6 +129,10 @@ export default function ProblemWorkspacePage() {
 
   const submit = async () => {
     setNotice('');
+    if (IS_DEMO) {
+      setNotice(DEMO_EXECUTION_NOTICE);
+      return;
+    }
     setSubmitting(true);
     setResult(null);
     try {
