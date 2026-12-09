@@ -2,12 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Search } from 'lucide-react';
 import { problemsApi } from '../api/endpoints';
-import { useAuth } from '../context/AuthContext';
-import { progress } from '../data/progress';
+import { useStudentData } from '../data/useStudentData';
 import { Alert, Badge, EmptyState, Loader, PageHeader, difficultyColor } from '../components/ui';
 
 export default function PracticePage() {
-  const { user } = useAuth();
   const [problems, setProblems] = useState(null);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
@@ -18,7 +16,7 @@ export default function PracticePage() {
     problemsApi.list().then(setProblems).catch((e) => { setError(e.message); setProblems([]); });
   }, []);
 
-  const solved = progress.get(user.id).solved;
+  const { solvedMap } = useStudentData();
   const topics = useMemo(() => [...new Set((problems || []).map((p) => p.topic))].sort(), [problems]);
 
   if (!problems) return <Loader label="Loading problems…" />;
@@ -30,7 +28,7 @@ export default function PracticePage() {
 
   return (
     <div>
-      <PageHeader title="Practice" subtitle={`${Object.keys(solved).length} of ${problems.length} problems solved`} />
+      <PageHeader title="Practice" subtitle={`${Object.keys(solvedMap).length} of ${problems.length} problems solved`} />
       {error && <div className="mb-4"><Alert type="error">{error}</Alert></div>}
 
       <div className="card mb-4 flex flex-wrap gap-3 p-4">
@@ -56,7 +54,7 @@ export default function PracticePage() {
         <div className="card divide-y divide-cream-200 overflow-hidden">
           {filtered.map((p) => (
             <Link key={p.id} to={`/practice/${p.id}`} className="flex items-center gap-4 px-5 py-4 transition hover:bg-cream-100">
-              <span className="w-5">{solved[p.id] && <CheckCircle2 className="h-5 w-5 text-emerald-500" aria-label="Solved" />}</span>
+              <span className="w-5">{solvedMap[p.id] && <CheckCircle2 className="h-5 w-5 text-emerald-500" aria-label="Solved" />}</span>
               <div className="min-w-0 flex-1">
                 <p className="font-medium text-ink">{p.title}</p>
                 <p className="truncate text-sm text-slate-500">{p.description}</p>

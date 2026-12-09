@@ -1,13 +1,13 @@
-// Per-user progress kept in the browser until the backend stores code submissions.
+// Per-user sample-application bookmarks kept in the browser (DrivesPage's "apply" demo flow).
 // Wrapped in try/catch because storage can be unavailable (private windows, blocked cookies).
 
 const key = (userId) => `lakshya_progress_${userId}`;
 
 function read(userId) {
   try {
-    return JSON.parse(localStorage.getItem(key(userId))) || { solved: {}, sampleApplications: {} };
+    return JSON.parse(localStorage.getItem(key(userId))) || { sampleApplications: {} };
   } catch {
-    return { solved: {}, sampleApplications: {} };
+    return { sampleApplications: {} };
   }
 }
 
@@ -17,16 +17,6 @@ function write(userId, data) {
 
 export const progress = {
   get: read,
-  markSolved(userId, problem, language) {
-    const data = read(userId);
-    if (!data.solved[problem.id]) {
-      data.solved[problem.id] = {
-        id: problem.id, title: problem.title, topic: problem.topic,
-        difficulty: problem.difficulty, language, solvedAt: new Date().toISOString(),
-      };
-      write(userId, data);
-    }
-  },
   applySample(userId, drive) {
     const data = read(userId);
     data.sampleApplications[drive.id] = {
