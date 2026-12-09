@@ -1,4 +1,5 @@
 import { request, ApiError } from './client';
+import { executionRequest } from './executionClient';
 import { SAMPLE_DRIVES } from '../data/sampleData';
 
 // ---- Auth ----
@@ -13,6 +14,14 @@ export const problemsApi = {
   list: (topic) => request('/api/problems', { params: { topic } }),
   get: (id) => request(`/api/problems/${id}`),
   create: (problem) => request('/api/problems', { method: 'POST', body: problem }),
+  submit: (id, { language, sourceCode }) => request(`/api/problems/${id}/submit`, { method: 'POST', body: { language, sourceCode } }),
+};
+
+// ---- Code execution (placement-services) ----
+export const executionApi = {
+  run: (payload) => executionRequest('/api/execution/run', { body: payload }),
+  history: (studentId) => executionRequest(`/api/execution/history/${studentId}`, { method: 'GET' }),
+  stats: (studentId) => executionRequest(`/api/execution/stats/${studentId}`, { method: 'GET' }),
 };
 
 // ---- Quizzes ----
