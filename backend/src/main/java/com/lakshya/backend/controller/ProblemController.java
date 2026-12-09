@@ -3,6 +3,7 @@ package com.lakshya.backend.controller;
 import com.lakshya.backend.model.CodingProblem;
 import com.lakshya.backend.repository.CodingProblemRepository;
 import com.lakshya.backend.service.UserService;
+import com.lakshya.backend.util.TestCaseJson;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -61,9 +62,11 @@ public class ProblemController {
             @RequestParam(required = false) String topic) {
         if (topic != null) {
             List<CodingProblem> problems = problemRepository.findByTopic(topic);
+            problems.forEach(problem -> problem.setTestCasesJson(TestCaseJson.stripHidden(problem.getTestCasesJson())));
             return ResponseEntity.ok(problems);
         }
         List<CodingProblem> problems = problemRepository.findAllActiveOrderByCreatedDesc();
+        problems.forEach(problem -> problem.setTestCasesJson(TestCaseJson.stripHidden(problem.getTestCasesJson())));
         return ResponseEntity.ok(problems);
     }
 
@@ -79,8 +82,10 @@ public class ProblemController {
     @GetMapping("/{id}")
     public ResponseEntity<CodingProblem> getProblemById(@PathVariable Long id) {
         Optional<CodingProblem> problem = problemRepository.findById(id);
-        return problem.map(ResponseEntity::ok).orElseGet(() ->
-                ResponseEntity.notFound().build());
+        return problem.map(p -> {
+            p.setTestCasesJson(TestCaseJson.stripHidden(p.getTestCasesJson()));
+            return ResponseEntity.ok(p);
+        }).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @Operation(
