@@ -54,6 +54,7 @@ export function useStudentData() {
           topic: problem.topic,
           difficulty: problem.difficulty,
           solvedAt: sub.submittedAt,
+          language: sub.language,
         };
       }
 
