@@ -4,7 +4,7 @@ import { problemsApi, quizzesApi } from '../../api/endpoints';
 import { useMentorData } from '../../data/useMentorData';
 import { Alert, Badge, EmptyState, Loader, PageHeader, difficultyColor, formatDate } from '../../components/ui';
 
-const EMPTY_PROBLEM = { title: '', description: '', difficulty: 'EASY', topic: '', timeLimit: 2, memoryLimit: 256, testCasesJson: '' };
+const EMPTY_PROBLEM = { title: '', description: '', difficulty: 'EASY', topic: '', timeLimit: 2, memoryLimit: 256, testCasesJson: '', inputFormat: '', outputFormat: '', constraints: '' };
 const EMPTY_QUIZ = { title: '', description: '', durationMinutes: 20, totalQuestions: 10, passingScore: 60 };
 
 function Modal({ title, onClose, children }) {
@@ -64,8 +64,11 @@ function ProblemForm({ onSaved, onClose }) {
       <div>
         <label className="label" htmlFor="p-tests">Test cases (JSON)</label>
         <textarea id="p-tests" className="input min-h-[90px] font-mono text-xs" value={form.testCasesJson} onChange={set('testCasesJson')}
-          placeholder={'{"testCases": [{"input": {"n": 5}, "output": 120}]}'} />
+          placeholder={'{"testCases": [{"input": "5\\n2 7 11 15\\n9", "output": "0 1", "hidden": false}]}'} />
       </div>
+      <div><label className="label" htmlFor="p-input">Input format</label><textarea id="p-input" className="input min-h-[90px]" value={form.inputFormat} onChange={set('inputFormat')} /></div>
+      <div><label className="label" htmlFor="p-output">Output format</label><textarea id="p-output" className="input min-h-[90px]" value={form.outputFormat} onChange={set('outputFormat')} /></div>
+      <div><label className="label" htmlFor="p-constraints">Constraints</label><textarea id="p-constraints" className="input min-h-[90px]" value={form.constraints} onChange={set('constraints')} /></div>
       <div className="flex justify-end gap-3">
         <button type="button" className="btn-secondary" onClick={onClose}>Cancel</button>
         <button className="btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Create problem'}</button>
