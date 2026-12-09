@@ -84,26 +84,27 @@ export function questionsForQuiz(quiz) {
   return bank.slice(0, count);
 }
 
-// Starter code per language. JavaScript runs in the browser; the others need the evaluation backend.
+// Every language now executes for real (Judge0, via the execution service), so there is
+// no client-side-only vs. needs-the-backend distinction left to track here.
 export const LANGUAGES = [
-  { id: 'javascript', label: 'JavaScript', runnable: true },
-  { id: 'python', label: 'Python', runnable: false },
-  { id: 'java', label: 'Java', runnable: false },
-  { id: 'cpp', label: 'C++', runnable: false },
+  { id: 'javascript', label: 'JavaScript' },
+  { id: 'python', label: 'Python' },
+  { id: 'java', label: 'Java' },
+  { id: 'cpp', label: 'C++' },
 ];
 
 export function starterCode(language, problem) {
-  const sample = firstTestInput(problem);
-  const hint = sample ? `input looks like: ${JSON.stringify(sample)}` : 'input is the test case input object';
+  const inputHint = problem?.inputFormat ? `Input: ${problem.inputFormat}` : 'Read the input described above.';
+  const outputHint = problem?.outputFormat ? `Output: ${problem.outputFormat}` : 'Print the expected output.';
   switch (language) {
     case 'javascript':
-      return `/**\n * ${problem?.title ?? 'Solution'}\n * ${hint}\n * Return the expected output.\n */\nfunction solve(input) {\n  // your code here\n}\n`;
+      return `/**\n * ${problem?.title ?? 'Solution'}\n * ${inputHint}\n * ${outputHint}\n */\nconst data = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/);\n// your code here\n`;
     case 'python':
-      return `# ${problem?.title ?? 'Solution'}\n# ${hint}\ndef solve(input):\n    # your code here\n    pass\n`;
+      return `# ${problem?.title ?? 'Solution'}\n# ${inputHint}\n# ${outputHint}\nimport sys\ndata = sys.stdin.read().split()\n# your code here\n`;
     case 'java':
-      return `// ${problem?.title ?? 'Solution'}\nimport java.util.*;\n\nclass Solution {\n    public Object solve(Map<String, Object> input) {\n        // your code here\n        return null;\n    }\n}\n`;
+      return `// ${problem?.title ?? 'Solution'}\n// ${inputHint}\n// ${outputHint}\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // your code here\n    }\n}\n`;
     case 'cpp':
-      return `// ${problem?.title ?? 'Solution'}\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    // your code here\n    return 0;\n}\n`;
+      return `// ${problem?.title ?? 'Solution'}\n// ${inputHint}\n// ${outputHint}\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    // your code here\n    return 0;\n}\n`;
     default:
       return '';
   }
@@ -116,8 +117,4 @@ export function parseTestCases(problem) {
   } catch {
     return [];
   }
-}
-
-function firstTestInput(problem) {
-  return parseTestCases(problem)[0]?.input;
 }

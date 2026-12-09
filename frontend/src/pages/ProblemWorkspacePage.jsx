@@ -5,11 +5,9 @@ import { javascript } from '@codemirror/lang-javascript';
 import { python } from '@codemirror/lang-python';
 import { java } from '@codemirror/lang-java';
 import { cpp } from '@codemirror/lang-cpp';
-import { ArrowLeft, CheckCircle2, Clock, Cpu, Play, RotateCcw, XCircle } from 'lucide-react';
-import { problemsApi } from '../api/endpoints';
-import { runJavaScript } from '../api/jsRunner';
+import { ArrowLeft, CheckCircle2, Clock, Cpu, Play, RotateCcw, Send, XCircle } from 'lucide-react';
+import { executionApi, problemsApi } from '../api/endpoints';
 import { useAuth } from '../context/AuthContext';
-import { progress } from '../data/progress';
 import { LANGUAGES, parseTestCases, starterCode } from '../data/sampleData';
 import { Alert, Badge, Loader, difficultyColor } from '../components/ui';
 
@@ -23,8 +21,6 @@ const STATUS_LABEL = {
   TIME_LIMIT_EXCEEDED: { text: 'Time limit exceeded', color: 'amber' },
 };
 
-const show = (v) => (v === undefined ? 'undefined' : JSON.stringify(v));
-
 function Section({ title, children }) {
   if (!children) return null;
   return (
@@ -37,28 +33,33 @@ function Section({ title, children }) {
 
 function TestResults({ result }) {
   if (!result) {
-    return <p className="text-sm text-slate-500">Run your code to see test results here.</p>;
+    return <p className="text-sm text-slate-500">Run or submit your code to see test results here.</p>;
   }
-  const label = STATUS_LABEL[result.status];
+  const label = STATUS_LABEL[result.verdict] ?? { text: result.verdict, color: 'gray' };
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-3">
         <Badge color={label.color}>{label.text}</Badge>
         {result.total !== undefined && <span className="text-sm text-slate-600">{result.passed}/{result.total} test cases passed</span>}
       </div>
-      {result.message && <pre className="overflow-x-auto rounded-lg bg-red-50 p-3 text-xs text-red-700">{result.message}</pre>}
+      {result.compileOutput && <pre className="overflow-x-auto rounded-lg bg-red-50 p-3 text-xs text-red-700">{result.compileOutput}</pre>}
       {result.results.map((r) => (
         <div key={r.index} className={`rounded-lg border p-3 text-xs ${r.passed ? 'border-emerald-200 bg-emerald-50/50' : 'border-red-200 bg-red-50/50'}`}>
           <div className="mb-2 flex items-center gap-2 font-medium">
             {r.passed ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <XCircle className="h-4 w-4 text-red-600" />}
-            Test case {r.index + 1}
-            <span className="ml-auto font-normal text-slate-500">{r.ms.toFixed(1)} ms</span>
+            Test case {r.index}
+            <span className="ml-auto font-normal text-slate-500">
+              {r.status}{r.timeSeconds != null ? ` · ${r.timeSeconds.toFixed(2)}s` : ''}
+            </span>
           </div>
-          <dl className="grid grid-cols-[80px_1fr] gap-y-1 font-mono">
-            <dt className="text-slate-500">Input</dt><dd className="break-all">{show(r.input)}</dd>
-            <dt className="text-slate-500">Expected</dt><dd className="break-all">{show(r.expected)}</dd>
-            <dt className="text-slate-500">Output</dt><dd className="break-all">{r.error ? <span className="text-red-600">{r.error}</span> : show(r.actual)}</dd>
-          </dl>
+          {r.hidden ? (
+            <p className="text-slate-500">Hidden test case</p>
+          ) : (
+            <dl className="grid grid-cols-[80px_1fr] gap-y-1 font-mono">
+              <dt className="text-slate-500">Expected</dt><dd className="break-all">{r.expectedOutput}</dd>
+              <dt className="text-slate-500">Output</dt><dd className="break-all">{r.stderr ? <span className="text-red-600">{r.stderr}</span> : r.actualOutput}</dd>
+            </dl>
+          )}
         </div>
       ))}
     </div>
@@ -73,6 +74,7 @@ export default function ProblemWorkspacePage() {
   const [language, setLanguage] = useState('javascript');
   const [code, setCode] = useState('');
   const [running, setRunning] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
   const [notice, setNotice] = useState('');
 
@@ -83,7 +85,6 @@ export default function ProblemWorkspacePage() {
   }, [id]);
 
   const testCases = useMemo(() => parseTestCases(problem), [problem]);
-  const lang = LANGUAGES.find((l) => l.id === language);
 
   if (error) return <Alert type="error">{error} <Link to="/practice" className="underline">Back to problems</Link></Alert>;
   if (!problem) return <Loader label="Loading problem…" />;
@@ -97,21 +98,39 @@ export default function ProblemWorkspacePage() {
 
   const run = async () => {
     setNotice('');
-    if (!lang.runnable) {
-      setResult(null);
-      setNotice(`Running ${lang.label} needs the code evaluation service, which isn't connected yet. JavaScript runs right in your browser.`);
-      return;
-    }
     if (!testCases.length) {
       setNotice('This problem has no test cases yet.');
       return;
     }
     setRunning(true);
-    const r = await runJavaScript(code, testCases, problem.timeLimit);
-    setResult(r);
-    setRunning(false);
-    if (r.status === 'ACCEPTED') {
-      progress.markSolved(user.id, problem, lang.label);
+    setResult(null);
+    try {
+      const r = await executionApi.run({
+        studentId: user.id,
+        problemId: problem.id,
+        language,
+        sourceCode: code,
+        testCases: testCases.map(({ input, output, hidden }) => ({ input, expectedOutput: output, hidden })),
+      });
+      setResult(r);
+    } catch (e) {
+      setNotice(e.message);
+    } finally {
+      setRunning(false);
+    }
+  };
+
+  const submit = async () => {
+    setNotice('');
+    setSubmitting(true);
+    setResult(null);
+    try {
+      const r = await problemsApi.submit(problem.id, { language, sourceCode: code });
+      setResult(r);
+    } catch (e) {
+      setNotice(e.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -143,7 +162,7 @@ export default function ProblemWorkspacePage() {
               <div className="space-y-2">
                 {testCases.slice(0, 2).map((tc, i) => (
                   <pre key={i} className="overflow-x-auto rounded-lg bg-cream-100 p-3 text-xs text-slate-700">
-                    {`Input:  ${JSON.stringify(tc.input)}\nOutput: ${JSON.stringify(tc.output)}`}
+                    {`Input:  ${tc.input}\nOutput: ${tc.output}`}
                   </pre>
                 ))}
               </div>
@@ -161,8 +180,11 @@ export default function ProblemWorkspacePage() {
               <button className="btn-secondary ml-auto py-1.5" onClick={() => changeLanguage(language)} title="Reset code">
                 <RotateCcw className="h-4 w-4" /> Reset
               </button>
-              <button className="btn-primary py-1.5" onClick={run} disabled={running}>
-                <Play className="h-4 w-4" /> {running ? 'Running…' : 'Run tests'}
+              <button className="btn-secondary py-1.5" onClick={run} disabled={running || submitting}>
+                <Play className="h-4 w-4" /> {running ? 'Running…' : 'Run'}
+              </button>
+              <button className="btn-primary py-1.5" onClick={submit} disabled={running || submitting}>
+                <Send className="h-4 w-4" /> {submitting ? 'Submitting…' : 'Submit'}
               </button>
             </div>
             <CodeMirror value={code} height="380px" extensions={[EXTENSIONS[language]]} onChange={setCode}
