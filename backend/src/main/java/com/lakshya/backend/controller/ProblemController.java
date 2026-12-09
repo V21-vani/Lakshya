@@ -1,7 +1,9 @@
 package com.lakshya.backend.controller;
 
+import com.lakshya.backend.dto.SubmitCodeRequest;
 import com.lakshya.backend.model.CodingProblem;
 import com.lakshya.backend.repository.CodingProblemRepository;
+import com.lakshya.backend.service.ExecutionProxyService;
 import com.lakshya.backend.service.UserService;
 import com.lakshya.backend.util.TestCaseJson;
 import io.swagger.v3.oas.annotations.Operation;
@@ -18,6 +20,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -29,6 +32,9 @@ public class ProblemController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private ExecutionProxyService executionProxyService;
 
     @Operation(
             summary = "Create a new coding problem",
@@ -86,6 +92,24 @@ public class ProblemController {
             p.setTestCasesJson(TestCaseJson.stripHidden(p.getTestCasesJson()));
             return ResponseEntity.ok(p);
         }).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @Operation(
+            summary = "Submit a graded solution",
+            description = "Runs the student's code against ALL test cases (including hidden ones) by " +
+                    "proxying through the backend to placement-services; the browser never sees hidden test cases."
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Execution result from placement-services"
+    )
+    @SecurityRequirement(name = "Bearer Authentication")
+    @PostMapping("/{id}/submit")
+    public ResponseEntity<Map<String, Object>> submit(@PathVariable Long id,
+                                                        @Valid @RequestBody SubmitCodeRequest request) {
+        Long studentId = userService.getCurrentUser().getId();
+        Map<String, Object> result = executionProxyService.submit(id, studentId, request);
+        return ResponseEntity.ok(result);
     }
 
     @Operation(
