@@ -6,7 +6,7 @@ import { ApiError } from './client';
 
 const BASE_URL = import.meta.env.VITE_EXECUTION_API_URL ?? '';
 
-export async function executionRequest(path, { method = 'GET', body } = {}) {
+export async function executionRequest(path, { method = 'POST', body } = {}) {
   const url = new URL(BASE_URL + path, window.location.origin);
 
   const headers = {};
