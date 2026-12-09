@@ -1,0 +1,369 @@
+[
+  {
+    "title": "Second Highest Score",
+    "description": "A campus hackathon leaderboard always shows the topper's score, but mentors also want to know who almost made it to the top — the second-highest *distinct* score among all registered participants. Write a program that reads the list of scores and prints the second largest distinct value. If there is no second distinct value (for example, everyone scored the same, or there is only one participant), print -1 instead.",
+    "difficulty": "EASY",
+    "topic": "ARRAYS",
+    "inputFormat": "First line: an integer n, the number of participants. Second line: n space-separated integers, the scores.",
+    "outputFormat": "A single line containing the second-highest distinct score, or -1 if it does not exist.",
+    "constraints": "1 <= n <= 1000, -10^6 <= score <= 10^6",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "5\n10 20 20 4 15\n", "output": "15", "hidden": false},
+      {"input": "1\n5\n", "output": "-1", "hidden": false},
+      {"input": "4\n7 7 7 7\n", "output": "-1", "hidden": false},
+      {"input": "3\n-1 -2 -3\n", "output": "-2", "hidden": false},
+      {"input": "6\n100 90 90 80 100 70\n", "output": "90", "hidden": true}
+    ]
+  },
+  {
+    "title": "Rotate Right by K",
+    "description": "During rehearsal for a cultural fest, students stand in a single line and are asked to rotate their positions to the right by K spots, so a different group leads the queue each day: the last K students in line move to the front, keeping everyone else's relative order unchanged. Given the line-up and a shift amount K (which may be larger than the number of students), print the new order.",
+    "difficulty": "EASY",
+    "topic": "ARRAYS",
+    "inputFormat": "First line: two integers n and k. Second line: n space-separated integers, the student IDs in their original order.",
+    "outputFormat": "n space-separated integers on a single line: the order after rotating right by k positions.",
+    "constraints": "1 <= n <= 1000, 0 <= k <= 10^9",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "5 2\n1 2 3 4 5\n", "output": "4 5 1 2 3", "hidden": false},
+      {"input": "5 0\n1 2 3 4 5\n", "output": "1 2 3 4 5", "hidden": false},
+      {"input": "4 4\n9 8 7 6\n", "output": "9 8 7 6", "hidden": false},
+      {"input": "3 1\n10 20 30\n", "output": "30 10 20", "hidden": false},
+      {"input": "1 100\n42\n", "output": "42", "hidden": true},
+      {"input": "6 14\n1 2 3 4 5 6\n", "output": "5 6 1 2 3 4", "hidden": true}
+    ]
+  },
+  {
+    "title": "Best Contiguous Trading Streak",
+    "description": "A trader recorded the daily profit or loss (which can be negative) for a stock over n days. The trader wants to know the maximum total profit achievable by holding the stock across some unbroken streak of consecutive days (the streak must contain at least one day, and may be the whole period). Compute that maximum contiguous-streak profit.",
+    "difficulty": "MEDIUM",
+    "topic": "ARRAYS",
+    "inputFormat": "First line: an integer n. Second line: n space-separated integers (the daily profit/loss values, which may be negative).",
+    "outputFormat": "A single integer: the maximum sum achievable over any contiguous streak of at least one day.",
+    "constraints": "1 <= n <= 10^5, -10^4 <= value[i] <= 10^4",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "9\n-2 1 -3 4 -1 2 1 -5 4\n", "output": "6", "hidden": false},
+      {"input": "1\n-5\n", "output": "-5", "hidden": false},
+      {"input": "5\n1 2 3 4 5\n", "output": "15", "hidden": false},
+      {"input": "5\n-1 -2 -3 -4 -5\n", "output": "-1", "hidden": false},
+      {"input": "4\n0 0 0 0\n", "output": "0", "hidden": false},
+      {"input": "6\n5 -3 5 -3 5 -3\n", "output": "9", "hidden": true}
+    ]
+  },
+  {
+    "title": "Punctuation-Proof Palindrome",
+    "description": "A student keeps testing palindrome jokes that include spaces, commas and other punctuation, which makes a plain reverse-and-compare check fail. Write a program that, given a line of text, ignores every character that is not a letter or digit, treats letters case-insensitively, and then checks whether what remains reads identically forwards and backwards.",
+    "difficulty": "EASY",
+    "topic": "STRINGS",
+    "inputFormat": "A single line containing the string s (it may contain spaces and punctuation, and may be empty).",
+    "outputFormat": "Print \"YES\" if the cleaned string is a palindrome, otherwise print \"NO\".",
+    "constraints": "0 <= length of s <= 10^5",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "A man, a plan, a canal: Panama\n", "output": "YES", "hidden": false},
+      {"input": "race a car\n", "output": "NO", "hidden": false},
+      {"input": "\n", "output": "YES", "hidden": false},
+      {"input": "0P\n", "output": "NO", "hidden": false},
+      {"input": "12321\n", "output": "YES", "hidden": false},
+      {"input": "No lemon, no melon\n", "output": "YES", "hidden": true}
+    ]
+  },
+  {
+    "title": "First Non-Repeating Marker",
+    "description": "While scrubbing a corrupted log line, an intern needs the first character that does not repeat anywhere else in the line, to use as a marker for where parsing should resume. Given a string of lowercase English letters, print the 0-indexed position of the first character that appears exactly once in the whole string. If every character repeats, print -1.",
+    "difficulty": "EASY",
+    "topic": "STRINGS",
+    "inputFormat": "A single line containing the string s, made up only of lowercase English letters (it may be empty).",
+    "outputFormat": "A single integer: the 0-based index of the first non-repeating character, or -1 if none exists.",
+    "constraints": "0 <= length of s <= 10^5",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "leetcode\n", "output": "0", "hidden": false},
+      {"input": "aabb\n", "output": "-1", "hidden": false},
+      {"input": "\n", "output": "-1", "hidden": false},
+      {"input": "z\n", "output": "0", "hidden": false},
+      {"input": "aabbc\n", "output": "4", "hidden": true}
+    ]
+  },
+  {
+    "title": "Longest Repeat-Free Stretch",
+    "description": "A password-strength checker wants to know the length of the longest stretch within a passphrase in which no character repeats. Given a line of text, find the length of the longest contiguous substring that contains no repeated characters.",
+    "difficulty": "MEDIUM",
+    "topic": "STRINGS",
+    "inputFormat": "A single line containing the string s (any printable characters, including spaces; it may be empty).",
+    "outputFormat": "A single integer: the length of the longest substring of s with no repeated characters.",
+    "constraints": "0 <= length of s <= 10^5",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "abcabcbb\n", "output": "3", "hidden": false},
+      {"input": "bbbbb\n", "output": "1", "hidden": false},
+      {"input": "pwwkew\n", "output": "3", "hidden": false},
+      {"input": "\n", "output": "0", "hidden": false},
+      {"input": " \n", "output": "1", "hidden": false},
+      {"input": "abcdefg\n", "output": "7", "hidden": true}
+    ]
+  },
+  {
+    "title": "Ticket Pair Finder",
+    "description": "A booking system has a list of ticket prices and a fixed budget. Find the two distinct tickets (by their position in the list) whose prices add up exactly to the budget, and report their positions. You may assume the input always has exactly one valid pair.",
+    "difficulty": "EASY",
+    "topic": "HASHING",
+    "inputFormat": "First line: two integers n and target. Second line: n space-separated integers, the ticket prices.",
+    "outputFormat": "Two space-separated integers i and j (0-based indices, i < j) on one line: the positions of the two tickets whose prices sum to target.",
+    "constraints": "2 <= n <= 10^4, exactly one valid pair exists",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "4 9\n2 7 11 15\n", "output": "0 1", "hidden": false},
+      {"input": "3 6\n3 2 4\n", "output": "1 2", "hidden": false},
+      {"input": "2 0\n0 0\n", "output": "0 1", "hidden": false},
+      {"input": "3 100\n5 75 25\n", "output": "1 2", "hidden": false},
+      {"input": "6 15\n12 3 5 1 9 8\n", "output": "0 1", "hidden": true}
+    ]
+  },
+  {
+    "title": "Longest Owned Edition Run",
+    "description": "A librarian has a jumbled list of book edition numbers she owns, listed in no particular order and possibly with duplicates. She wants to know the length of the longest run of consecutive edition numbers she actually owns (for example, owning editions 4, 5, 6 and 7 gives a run of length 4), no matter what order they were listed in.",
+    "difficulty": "MEDIUM",
+    "topic": "HASHING",
+    "inputFormat": "First line: an integer n. Second line: n space-separated integers (omit the second line if n is 0).",
+    "outputFormat": "A single integer: the length of the longest run of consecutive edition numbers.",
+    "constraints": "0 <= n <= 10^5",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "6\n100 4 200 1 3 2\n", "output": "4", "hidden": false},
+      {"input": "0\n", "output": "0", "hidden": false},
+      {"input": "1\n5\n", "output": "1", "hidden": false},
+      {"input": "5\n1 2 0 1 2\n", "output": "3", "hidden": false},
+      {"input": "9\n9 1 4 7 3 -1 0 5 8\n", "output": "3", "hidden": true}
+    ]
+  },
+  {
+    "title": "Sensor Pair Check",
+    "description": "A row of distance sensors reports readings that are already sorted from smallest to largest. For a diagnostic test, determine whether any two distinct sensors have readings that add up exactly to a given target value.",
+    "difficulty": "EASY",
+    "topic": "TWO_POINTERS",
+    "inputFormat": "First line: two integers n and target. Second line: n space-separated integers in non-decreasing (sorted) order.",
+    "outputFormat": "Print \"YES\" if some pair of distinct positions sums to target, otherwise print \"NO\".",
+    "constraints": "1 <= n <= 10^5, the array is sorted in non-decreasing order",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "5 9\n1 2 3 4 5\n", "output": "YES", "hidden": false},
+      {"input": "4 20\n1 2 3 4\n", "output": "NO", "hidden": false},
+      {"input": "1 0\n0\n", "output": "NO", "hidden": false},
+      {"input": "6 0\n-3 -1 0 1 2 5\n", "output": "YES", "hidden": false},
+      {"input": "3 100\n1 2 3\n", "output": "NO", "hidden": false},
+      {"input": "5 8\n1 2 3 4 5\n", "output": "YES", "hidden": true}
+    ]
+  },
+  {
+    "title": "Tallest Water Trap",
+    "description": "n vertical poles of given heights are planted along a straight path, one unit apart. You may tie a horizontal rope between the tops of any two poles; together with the ground, the rope encloses a rectangular region whose height is limited by the shorter of the two poles and whose width is the distance between them. Find the maximum possible area enclosed using any two poles.",
+    "difficulty": "MEDIUM",
+    "topic": "TWO_POINTERS",
+    "inputFormat": "First line: an integer n. Second line: n space-separated non-negative integers, the pole heights.",
+    "outputFormat": "A single integer: the maximum enclosed area over any pair of poles.",
+    "constraints": "2 <= n <= 10^5, 0 <= height <= 10^4",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "9\n1 8 6 2 5 4 8 3 7\n", "output": "49", "hidden": false},
+      {"input": "2\n1 1\n", "output": "1", "hidden": false},
+      {"input": "3\n1 2 1\n", "output": "2", "hidden": false},
+      {"input": "5\n0 0 0 0 0\n", "output": "0", "hidden": false},
+      {"input": "4\n3 9 3 4\n", "output": "9", "hidden": true}
+    ]
+  },
+  {
+    "title": "Best Weekly Step Streak",
+    "description": "A fitness app logs the number of steps a user walked on each of n days. To award a \"best streak\" badge, the app needs the maximum total steps achieved over any streak of exactly K consecutive days.",
+    "difficulty": "EASY",
+    "topic": "SLIDING_WINDOW",
+    "inputFormat": "First line: two integers n and k. Second line: n space-separated integers, the steps walked each day.",
+    "outputFormat": "A single integer: the maximum sum of steps over any window of exactly k consecutive days.",
+    "constraints": "1 <= k <= n <= 10^5",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "7 3\n2 1 5 1 3 2 1\n", "output": "9", "hidden": false},
+      {"input": "5 1\n4 2 9 7 1\n", "output": "9", "hidden": false},
+      {"input": "4 4\n1 2 3 4\n", "output": "10", "hidden": false},
+      {"input": "6 2\n5 5 5 5 5 5\n", "output": "10", "hidden": false},
+      {"input": "5 2\n1 -1 5 -2 3\n", "output": "4", "hidden": true}
+    ]
+  },
+  {
+    "title": "Bracket Balance Checker",
+    "description": "A code-formatting tool needs to verify that the brackets in a snippet are balanced and correctly nested, across three bracket types: (), [] and {}. Given a line containing only bracket characters, determine whether every opening bracket has a matching closing bracket of the same type in the correct nested order.",
+    "difficulty": "EASY",
+    "topic": "STACKS",
+    "inputFormat": "A single line s containing only the characters ( ) [ ] { } (it may be empty).",
+    "outputFormat": "Print \"YES\" if the brackets are balanced and properly nested, otherwise print \"NO\".",
+    "constraints": "0 <= length of s <= 10^5",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "()[]{}\n", "output": "YES", "hidden": false},
+      {"input": "(]\n", "output": "NO", "hidden": false},
+      {"input": "([)]\n", "output": "NO", "hidden": false},
+      {"input": "{[]}\n", "output": "YES", "hidden": false},
+      {"input": "\n", "output": "YES", "hidden": false},
+      {"input": "(((\n", "output": "NO", "hidden": true}
+    ]
+  },
+  {
+    "title": "Next Warmer Reading",
+    "description": "A weather station recorded a sequence of hourly temperature readings. For each hour, find the value of the nearest later hour whose reading is strictly greater than the current hour's reading. If no later hour is ever strictly warmer, report -1 for that hour.",
+    "difficulty": "MEDIUM",
+    "topic": "STACKS",
+    "inputFormat": "First line: an integer n. Second line: n space-separated integers, the hourly readings in order.",
+    "outputFormat": "n space-separated integers on one line: for each position, the next strictly greater reading to its right, or -1 if none exists.",
+    "constraints": "1 <= n <= 10^5",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "4\n2 1 2 4\n", "output": "4 2 4 -1", "hidden": false},
+      {"input": "5\n5 4 3 2 1\n", "output": "-1 -1 -1 -1 -1", "hidden": false},
+      {"input": "1\n10\n", "output": "-1", "hidden": false},
+      {"input": "5\n1 2 3 4 5\n", "output": "2 3 4 5 -1", "hidden": false},
+      {"input": "6\n3 8 4 1 9 2\n", "output": "8 9 9 9 -1 -1", "hidden": true}
+    ]
+  },
+  {
+    "title": "Flip the Chain",
+    "description": "A singly linked list is described node by node, from the head to the tail. Without using any built-in reverse function, print the values of the list as they would appear if every pointer in the chain were reversed, i.e. print them from the new head (old tail) to the new tail (old head).",
+    "difficulty": "EASY",
+    "topic": "LINKED_LIST",
+    "inputFormat": "First line: an integer n, the number of nodes. Second line: n space-separated integers, the node values from head to tail (omit the second line if n is 0).",
+    "outputFormat": "n space-separated integers on one line: the node values in reverse order (an empty line if n is 0).",
+    "constraints": "0 <= n <= 10^5",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "5\n1 2 3 4 5\n", "output": "5 4 3 2 1", "hidden": false},
+      {"input": "1\n7\n", "output": "7", "hidden": false},
+      {"input": "0\n", "output": "", "hidden": false},
+      {"input": "4\n10 20 20 10\n", "output": "10 20 20 10", "hidden": false},
+      {"input": "3\n-1 0 5\n", "output": "5 0 -1", "hidden": true}
+    ]
+  },
+  {
+    "title": "Zip Two Sorted Chains",
+    "description": "Two singly linked lists are each given already sorted in non-decreasing order. Merge them into a single sorted singly linked list and print its values from head to tail.",
+    "difficulty": "MEDIUM",
+    "topic": "LINKED_LIST",
+    "inputFormat": "First line: an integer n1, the size of list A. Second line: n1 space-separated sorted integers for list A (omit this line if n1 is 0). Third line: an integer n2, the size of list B. Fourth line: n2 space-separated sorted integers for list B (omit this line if n2 is 0).",
+    "outputFormat": "The merged sorted list's values, space-separated, on one line (an empty line if both lists are empty).",
+    "constraints": "0 <= n1, n2 <= 10^5",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "3\n1 3 5\n3\n2 4 6\n", "output": "1 2 3 4 5 6", "hidden": false},
+      {"input": "0\n3\n1 2 3\n", "output": "1 2 3", "hidden": false},
+      {"input": "2\n5 5\n2\n5 5\n", "output": "5 5 5 5", "hidden": false},
+      {"input": "0\n0\n", "output": "", "hidden": false},
+      {"input": "4\n1 2 9 10\n3\n3 4 5\n", "output": "1 2 3 4 5 9 10", "hidden": true}
+    ]
+  },
+  {
+    "title": "Three-Bucket Bead Sort",
+    "description": "A craft kit has beads of exactly 3 colors, coded 0 (red), 1 (white) and 2 (blue), strung in random order. Rearrange the beads in place so that all reds come first, then all whites, then all blues, and print the resulting order.",
+    "difficulty": "EASY",
+    "topic": "SORTING",
+    "inputFormat": "First line: an integer n. Second line: n space-separated integers, each 0, 1, or 2 (omit the second line if n is 0).",
+    "outputFormat": "n space-separated integers on one line: the beads sorted as reds, then whites, then blues (an empty line if n is 0).",
+    "constraints": "0 <= n <= 10^5",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "6\n2 0 2 1 1 0\n", "output": "0 0 1 1 2 2", "hidden": false},
+      {"input": "3\n2 0 1\n", "output": "0 1 2", "hidden": false},
+      {"input": "0\n", "output": "", "hidden": false},
+      {"input": "4\n1 1 1 1\n", "output": "1 1 1 1", "hidden": false},
+      {"input": "9\n0 2 1 0 2 1 0 2 1\n", "output": "0 0 0 1 1 1 2 2 2", "hidden": true}
+    ]
+  },
+  {
+    "title": "Merge the Room Bookings",
+    "description": "A room-booking system stores booked time ranges as integer start/end pairs (both inclusive). Two bookings must be combined into one if they overlap or merely touch at an endpoint (that is, if one booking starts at or before the other one ends). Given n bookings in any order, merge all such overlapping or touching bookings and report the final set of ranges sorted by start time.",
+    "difficulty": "MEDIUM",
+    "topic": "SORTING",
+    "inputFormat": "First line: an integer n. Next n lines: two integers start and end (start <= end), one booking per line (omit these lines if n is 0).",
+    "outputFormat": "First line: an integer m, the number of merged ranges. Next m lines: the start and end of each merged range (space-separated), sorted by start ascending.",
+    "constraints": "0 <= n <= 10^4",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "4\n1 3\n2 6\n8 10\n15 18\n", "output": "3\n1 6\n8 10\n15 18", "hidden": false},
+      {"input": "2\n1 4\n4 5\n", "output": "1\n1 5", "hidden": false},
+      {"input": "0\n", "output": "0", "hidden": false},
+      {"input": "1\n5 5\n", "output": "1\n5 5", "hidden": false},
+      {"input": "5\n1 2\n3 4\n5 6\n2 3\n4 5\n", "output": "1\n1 6", "hidden": true}
+    ]
+  },
+  {
+    "title": "Find the Roll Number",
+    "description": "A college office keeps its roll-number register sorted in ascending order. Given the register and a roll number to look up, find its position efficiently rather than scanning one by one.",
+    "difficulty": "EASY",
+    "topic": "SEARCHING",
+    "inputFormat": "First line: two integers n and target. Second line: n space-separated distinct integers in ascending order.",
+    "outputFormat": "A single integer: the 0-based index of target in the array, or -1 if it is not present.",
+    "constraints": "1 <= n <= 10^5, array is sorted ascending with distinct values",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "6 23\n2 5 8 12 16 23\n", "output": "5", "hidden": false},
+      {"input": "6 13\n2 5 8 12 16 23\n", "output": "-1", "hidden": false},
+      {"input": "1 5\n5\n", "output": "0", "hidden": false},
+      {"input": "5 1\n1 2 3 4 5\n", "output": "0", "hidden": false},
+      {"input": "5 5\n1 2 3 4 5\n", "output": "4", "hidden": true}
+    ]
+  },
+  {
+    "title": "Staircase Ways",
+    "description": "A staircase has n steps above the ground. From any step (or the ground), a person can climb either 1 or 2 steps at a time. Using the recursive idea that the number of ways to reach step n equals the number of ways to reach step n-1 plus the number of ways to reach step n-2, compute how many distinct sequences of climbs reach exactly the top step. Reaching the ground itself (n = 0) counts as exactly one trivial way.",
+    "difficulty": "EASY",
+    "topic": "RECURSION",
+    "inputFormat": "A single line containing an integer n.",
+    "outputFormat": "A single integer: the number of distinct ways to climb to step n using steps of size 1 or 2.",
+    "constraints": "0 <= n <= 40",
+    "timeLimit": 2,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "0\n", "output": "1", "hidden": false},
+      {"input": "1\n", "output": "1", "hidden": false},
+      {"input": "2\n", "output": "2", "hidden": false},
+      {"input": "5\n", "output": "8", "hidden": false},
+      {"input": "3\n", "output": "3", "hidden": false},
+      {"input": "10\n", "output": "89", "hidden": true}
+    ]
+  },
+  {
+    "title": "Longest Rising Score Trend",
+    "description": "A student's exam scores across n weeks are recorded in order. Find the length of the longest subsequence of weeks (not necessarily consecutive, but kept in their original order) whose scores are strictly increasing from one chosen week to the next.",
+    "difficulty": "MEDIUM",
+    "topic": "DP",
+    "inputFormat": "First line: an integer n. Second line: n space-separated integers, the weekly scores in order.",
+    "outputFormat": "A single integer: the length of the longest strictly increasing subsequence.",
+    "constraints": "1 <= n <= 2500",
+    "timeLimit": 3,
+    "memoryLimit": 256,
+    "testCases": [
+      {"input": "8\n10 9 2 5 3 7 101 18\n", "output": "4", "hidden": false},
+      {"input": "1\n7\n", "output": "1", "hidden": false},
+      {"input": "6\n7 7 7 7 7 7\n", "output": "1", "hidden": false},
+      {"input": "5\n1 2 3 4 5\n", "output": "5", "hidden": false},
+      {"input": "6\n5 4 3 2 1 0\n", "output": "1", "hidden": true}
+    ]
+  }
+]

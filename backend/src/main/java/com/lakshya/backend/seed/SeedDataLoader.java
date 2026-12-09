@@ -1,16 +1,21 @@
 package com.lakshya.backend.seed;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.lakshya.backend.dto.TestCase;
 import com.lakshya.backend.model.*;
 import com.lakshya.backend.repository.*;
+import com.lakshya.backend.util.TestCaseJson;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * Seeds demo data on first start (only when the users table is empty).
@@ -41,23 +46,7 @@ public class SeedDataLoader implements ApplicationRunner {
         user("mentor1", "mentor1@lakshya.edu", "MENTOR", hash, true);
         user("student1", "student1@lakshya.edu", "STUDENT", hash, false);
 
-        CodingProblem problem1 = new CodingProblem();
-        problem1.setTitle("Two Sum Problem");
-        problem1.setDescription("Given an array, find two numbers that add up to target");
-        problem1.setDifficulty("EASY");
-        problem1.setTopic("ARRAYS");
-        problem1.setTestCasesJson("{\"testCases\": [{\"input\": {\"nums\": [2,7,11,15], \"target\": 9}, \"output\": [0,1]}]}");
-        problem1.setCreatedBy(admin);
-        problemRepository.save(problem1);
-
-        CodingProblem problem2 = new CodingProblem();
-        problem2.setTitle("Fibonacci Sequence");
-        problem2.setDescription("Calculate nth Fibonacci number");
-        problem2.setDifficulty("EASY");
-        problem2.setTopic("MATH");
-        problem2.setTestCasesJson("{\"testCases\": [{\"input\": {\"n\": 10}, \"output\": 55}]}");
-        problem2.setCreatedBy(admin);
-        problemRepository.save(problem2);
+        seedCodingProblems(admin);
 
         PlacementDrive drive = new PlacementDrive();
         drive.setCompanyName("Acme Technologies");
@@ -79,6 +68,56 @@ public class SeedDataLoader implements ApplicationRunner {
         quizRepository.save(quiz);
 
         log.info("Seeded demo data. Logins: admin / mentor1 / student1 (password: {})", DEMO_PASSWORD);
+    }
+
+    /**
+     * Reads the ~20 original Easy/Medium coding problems from
+     * classpath:seed/coding_problems.json and persists them, converting each
+     * entry's testCases array into the stored testCasesJson string via
+     * {@link TestCaseJson#toJson(List)}.
+     */
+    private void seedCodingProblems(User admin) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            ClassPathResource resource = new ClassPathResource("seed/coding_problems.json");
+            List<SeedProblem> seedProblems = mapper.readValue(
+                    resource.getInputStream(),
+                    mapper.getTypeFactory().constructCollectionType(List.class, SeedProblem.class));
+
+            for (SeedProblem sp : seedProblems) {
+                CodingProblem problem = new CodingProblem();
+                problem.setTitle(sp.title());
+                problem.setDescription(sp.description());
+                problem.setDifficulty(sp.difficulty());
+                problem.setTopic(sp.topic());
+                problem.setInputFormat(sp.inputFormat());
+                problem.setOutputFormat(sp.outputFormat());
+                problem.setConstraints(sp.constraints());
+                problem.setTimeLimit(sp.timeLimit());
+                problem.setMemoryLimit(sp.memoryLimit());
+                problem.setTestCasesJson(TestCaseJson.toJson(sp.testCases()));
+                problem.setCreatedBy(admin);
+                problemRepository.save(problem);
+            }
+
+            log.info("Seeded {} coding problems from coding_problems.json", seedProblems.size());
+        } catch (Exception e) {
+            log.error("Failed to seed coding problems from coding_problems.json", e);
+        }
+    }
+
+    /** Shape of each entry in classpath:seed/coding_problems.json. */
+    private record SeedProblem(
+            String title,
+            String description,
+            String difficulty,
+            String topic,
+            String inputFormat,
+            String outputFormat,
+            String constraints,
+            Integer timeLimit,
+            Integer memoryLimit,
+            List<TestCase> testCases) {
     }
 
     private User user(String username, String email, String role, String hash, boolean profileCompleted) {
