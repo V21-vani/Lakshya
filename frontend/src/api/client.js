@@ -29,10 +29,10 @@ export class ApiError extends Error {
 // Fired when the server rejects our token, so AuthContext can log the user out.
 export const UNAUTHORIZED_EVENT = 'lakshya:unauthorized';
 
-export async function request(path, { method = 'GET', body, params, auth = true } = {}) {
-  const url = new URL(BASE_URL + path, window.location.origin);
+export async function request(path, { method = 'GET', body, params, auth = true, base = BASE_URL } = {}) {
+  const url = new URL(base + path, window.location.origin);
   if (params) {
-    Object.entries(params).forEach(([k, v]) => v !== undefined && url.searchParams.set(k, v));
+    Object.entries(params).forEach(([k, v]) => v !== undefined && v !== '' && url.searchParams.set(k, v));
   }
 
   const headers = {};
