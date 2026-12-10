@@ -1,11 +1,27 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, Circle, Clock, HelpCircle, ListChecks, Minus, Plus, Trophy, X } from 'lucide-react';
-import { problemsApi, quizzesApi } from '../../api/endpoints';
+import { hrApi, problemsApi, quizzesApi } from '../../api/endpoints';
 import { useMentorData } from '../../data/useMentorData';
 import { Alert, Badge, EmptyState, Loader, PageHeader, difficultyColor, formatDate } from '../../components/ui';
 
 const EMPTY_PROBLEM = { title: '', description: '', difficulty: 'EASY', topic: '', timeLimit: 2, memoryLimit: 256, testCasesJson: '', inputFormat: '', outputFormat: '', constraints: '' };
 const EMPTY_QUIZ = { title: '', description: '', durationMinutes: 20, passingScore: 60 };
+
+// Fixed category set the backend seeds/filters on (same list the student-facing
+// /hr-prep page uses) — labels are just a friendlier display form of the strings.
+const HR_CATEGORIES = [
+  { value: 'INTRODUCTION', label: 'Introduction' },
+  { value: 'STRENGTHS_WEAKNESSES', label: 'Strengths & Weaknesses' },
+  { value: 'BEHAVIORAL', label: 'Behavioral' },
+  { value: 'SITUATIONAL', label: 'Situational' },
+  { value: 'COMPANY_FIT', label: 'Company Fit' },
+  { value: 'CAREER_GOALS', label: 'Career Goals' },
+  { value: 'HR_POLICY', label: 'HR Policy' },
+  { value: 'SALARY_EXPECTATIONS', label: 'Salary Expectations' },
+  { value: 'CLOSING', label: 'Closing' },
+];
+const hrCategoryLabel = (value) => HR_CATEGORIES.find((c) => c.value === value)?.label ?? value;
+const EMPTY_HR = { question: '', category: HR_CATEGORIES[0].value, guidance: '', answerPointers: '' };
 
 function Modal({ title, onClose, children }) {
   return (
@@ -198,6 +214,54 @@ function QuestionForm({ quizId, initial, onSaved, onCancel }) {
   );
 }
 
+function HrQuestionForm({ initial, onSaved, onClose }) {
+  const [form, setForm] = useState(initial
+    ? { question: initial.question, category: initial.category, guidance: initial.guidance ?? '', answerPointers: initial.answerPointers ?? '' }
+    : EMPTY_HR);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    const payload = {
+      question: form.question,
+      category: form.category,
+      guidance: form.guidance.trim() || null,
+      answerPointers: form.answerPointers.trim() || null,
+    };
+    try {
+      if (initial) await hrApi.update(initial.id, payload);
+      else await hrApi.create(payload);
+      onSaved(initial ? 'HR question updated.' : 'HR question created.');
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="space-y-4">
+      {error && <Alert type="error">{error}</Alert>}
+      <div><label className="label" htmlFor="hr-question">Question</label><textarea id="hr-question" className="input min-h-[80px]" required value={form.question} onChange={set('question')} /></div>
+      <div>
+        <label className="label" htmlFor="hr-category">Category</label>
+        <select id="hr-category" className="input" value={form.category} onChange={set('category')}>
+          {HR_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+        </select>
+      </div>
+      <div><label className="label" htmlFor="hr-guidance">Guidance</label><textarea id="hr-guidance" className="input min-h-[80px]" value={form.guidance} onChange={set('guidance')} /></div>
+      <div><label className="label" htmlFor="hr-pointers">Answer pointers</label><textarea id="hr-pointers" className="input min-h-[80px]" value={form.answerPointers} onChange={set('answerPointers')} /></div>
+      <div className="flex justify-end gap-3">
+        <button type="button" className="btn-secondary" onClick={onClose}>Cancel</button>
+        <button className="btn-primary" disabled={busy}>{busy ? 'Saving…' : initial ? 'Save changes' : 'Create question'}</button>
+      </div>
+    </form>
+  );
+}
+
 function QuizQuestionsPanel({ quiz }) {
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -283,22 +347,58 @@ export default function MentorContentPage() {
   const [success, setSuccess] = useState('');
   const [managingQuiz, setManagingQuiz] = useState(null);
 
+  // HR questions aren't part of useMentorData, so this tab manages its own
+  // fetch/reload, the same way QuizQuestionsPanel manages its own question list.
+  const [hrQuestions, setHrQuestions] = useState([]);
+  const [hrLoading, setHrLoading] = useState(true);
+  const [hrError, setHrError] = useState('');
+  const [hrCategoryFilter, setHrCategoryFilter] = useState('');
+  const [hrModal, setHrModal] = useState(null); // null | 'new' | the question object being edited
+  const [hrBusyId, setHrBusyId] = useState(null);
+
+  const loadHr = useCallback(() => {
+    setHrLoading(true);
+    hrApi.list(hrCategoryFilter || undefined)
+      .then((qs) => { setHrQuestions(qs); setHrLoading(false); })
+      .catch((e) => { setHrError(e.message); setHrLoading(false); });
+  }, [hrCategoryFilter]);
+
+  useEffect(() => { loadHr(); }, [loadHr]);
+
   if (d.loading) return <Loader label="Loading content…" />;
 
   const attemptsFor = (quizId) => d.attempts.filter((a) => a.quiz?.id === quizId);
   const saved = (msg) => { setCreating(null); setSuccess(msg); d.reload(); };
   const closeQuestionsPanel = () => { setManagingQuiz(null); d.reload(); };
+  const hrSaved = (msg) => { setHrModal(null); setSuccess(msg); loadHr(); };
+
+  const removeHr = async (q) => {
+    if (!window.confirm(`Delete this HR question? This cannot be undone.\n\n"${q.question}"`)) return;
+    setHrBusyId(q.id);
+    setHrError('');
+    try {
+      await hrApi.delete(q.id);
+      loadHr();
+    } catch (e) {
+      setHrError(e.message);
+      setHrBusyId(null);
+    }
+  };
 
   return (
     <div className="space-y-4">
       <PageHeader title="Problems & Quizzes" subtitle="The practice content your students work through."
-        actions={<button className="btn-primary" onClick={() => setCreating(tab)}><Plus className="h-4 w-4" />{tab === 'problems' ? 'New problem' : 'New quiz'}</button>} />
+        actions={
+          <button className="btn-primary" onClick={() => (tab === 'hr' ? setHrModal('new') : setCreating(tab))}>
+            <Plus className="h-4 w-4" />{tab === 'problems' ? 'New problem' : tab === 'quizzes' ? 'New quiz' : 'New HR question'}
+          </button>
+        } />
 
       {d.error && <Alert type="error">{d.error}</Alert>}
       {success && <Alert type="success" onClose={() => setSuccess('')}>{success}</Alert>}
 
       <div className="flex w-fit gap-1 rounded-xl border border-cream-200 bg-white p-1 text-sm font-semibold" role="tablist">
-        {[['problems', `Problems (${d.problems.length})`], ['quizzes', `Quizzes (${d.quizzes.length})`]].map(([k, label]) => (
+        {[['problems', `Problems (${d.problems.length})`], ['quizzes', `Quizzes (${d.quizzes.length})`], ['hr', `HR Questions (${hrQuestions.length})`]].map(([k, label]) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
             className={`rounded-lg px-4 py-1.5 ${tab === k ? 'bg-ink text-white' : 'text-slate-600 hover:bg-cream-100'}`}>{label}</button>
         ))}
@@ -347,11 +447,50 @@ export default function MentorContentPage() {
         </div>
       ))}
 
+      {tab === 'hr' && (
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <label className="label" htmlFor="hr-filter">Filter by category</label>
+            <select id="hr-filter" className="input w-auto" value={hrCategoryFilter} onChange={(e) => setHrCategoryFilter(e.target.value)}>
+              <option value="">All categories</option>
+              {HR_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+            </select>
+          </div>
+
+          {hrError && <Alert type="error" onClose={() => setHrError('')}>{hrError}</Alert>}
+
+          {hrLoading ? <Loader label="Loading HR questions…" /> : (
+            hrQuestions.length === 0 ? <EmptyState title="No HR questions yet" /> : (
+              <div className="card divide-y divide-cream-200 overflow-hidden">
+                {hrQuestions.map((q) => (
+                  <div key={q.id} className="flex flex-wrap items-center gap-4 px-5 py-4">
+                    <p className="min-w-0 flex-1 truncate font-medium text-ink">{q.question}</p>
+                    <Badge color="gray">{hrCategoryLabel(q.category)}</Badge>
+                    <div className="flex shrink-0 gap-3">
+                      <button type="button" className="text-xs font-semibold text-ink hover:underline" onClick={() => setHrModal(q)}>Edit</button>
+                      <button type="button" className="text-xs font-semibold text-red-600 hover:underline disabled:opacity-50"
+                        disabled={hrBusyId === q.id} onClick={() => removeHr(q)}>
+                        {hrBusyId === q.id ? 'Deleting…' : 'Delete'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )
+          )}
+        </div>
+      )}
+
       {creating === 'problems' && <Modal title="New coding problem" onClose={() => setCreating(null)}><ProblemForm onSaved={saved} onClose={() => setCreating(null)} /></Modal>}
       {creating === 'quizzes' && <Modal title="New quiz" onClose={() => setCreating(null)}><QuizForm onSaved={saved} onClose={() => setCreating(null)} /></Modal>}
       {managingQuiz && (
         <Modal title={`Questions · ${managingQuiz.title}`} onClose={closeQuestionsPanel}>
           <QuizQuestionsPanel quiz={managingQuiz} />
+        </Modal>
+      )}
+      {hrModal && (
+        <Modal title={hrModal === 'new' ? 'New HR question' : 'Edit HR question'} onClose={() => setHrModal(null)}>
+          <HrQuestionForm key={hrModal === 'new' ? 'new' : hrModal.id} initial={hrModal === 'new' ? null : hrModal} onSaved={hrSaved} onClose={() => setHrModal(null)} />
         </Modal>
       )}
     </div>
