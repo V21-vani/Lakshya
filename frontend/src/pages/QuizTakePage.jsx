@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { CheckCircle2, Clock, XCircle } from 'lucide-react';
 import { quizzesApi } from '../api/endpoints';
-import { questionsForQuiz } from '../data/sampleData';
 import { Alert, Badge, Loader } from '../components/ui';
 
 const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -62,6 +61,7 @@ export default function QuizTakePage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [quiz, setQuiz] = useState(null);
+  const [rawQuestions, setRawQuestions] = useState([]);
   const [error, setError] = useState('');
   const [phase, setPhase] = useState('intro'); // intro | running | submitting | done
   const [current, setCurrent] = useState(0);
@@ -74,9 +74,17 @@ export default function QuizTakePage() {
 
   useEffect(() => {
     quizzesApi.get(id).then(setQuiz).catch((e) => setError(e.status === 404 ? 'Quiz not found.' : e.message));
+    quizzesApi.getQuestions(id).then(setRawQuestions).catch((e) => setError(e.message));
   }, [id]);
 
-  const questions = useMemo(() => (quiz ? questionsForQuiz(quiz) : []), [quiz]);
+  const questions = useMemo(
+    () => rawQuestions.map((question) => ({
+      q: question.questionText,
+      options: JSON.parse(question.optionsJson),
+      answer: question.correctOptionIndex,
+    })),
+    [rawQuestions],
+  );
 
   const submit = useCallback(async () => {
     setPhase('submitting');

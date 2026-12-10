@@ -36,6 +36,10 @@ export const quizzesApi = {
   attemptsByStudent: (studentId) => request(`/api/quizzes/student/${studentId}/attempts`),
   attemptsByQuiz: (quizId) => request(`/api/quizzes/${quizId}/attempts`),
   create: (quiz) => request('/api/quizzes', { method: 'POST', body: quiz }),
+  getQuestions: (quizId) => request(`/api/quizzes/${quizId}/questions`),
+  createQuestion: (quizId, q) => request(`/api/quizzes/${quizId}/questions`, { method: 'POST', body: q }),
+  updateQuestion: (quizId, id, q) => request(`/api/quizzes/${quizId}/questions/${id}`, { method: 'PATCH', body: q }),
+  deleteQuestion: (quizId, id) => request(`/api/quizzes/${quizId}/questions/${id}`, { method: 'DELETE' }),
 };
 
 // ---- Applications ----
