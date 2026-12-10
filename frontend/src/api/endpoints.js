@@ -50,6 +50,15 @@ export const applicationsApi = {
   updateStatus: (id, status) => request(`/api/applications/${id}/status`, { method: 'PATCH', params: { status } }),
 };
 
+// ---- HR question bank ----
+export const hrApi = {
+  list: (category) => request('/api/hr-questions', { params: { category } }),
+  get: (id) => request(`/api/hr-questions/${id}`),
+  create: (q) => request('/api/hr-questions', { method: 'POST', body: q }),
+  update: (id, q) => request(`/api/hr-questions/${id}`, { method: 'PATCH', body: q }),
+  delete: (id) => request(`/api/hr-questions/${id}`, { method: 'DELETE' }),
+};
+
 // ---- Placement drives ----
 // The backend does not expose a drive-listing endpoint yet. We try it first and
 // fall back to sample data, so this page keeps working until it lands.
