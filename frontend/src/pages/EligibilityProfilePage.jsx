@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Plus, Save, X, XCircle } from 'lucide-react';
-import { drivesApi, eligibilityApi } from '../api/endpoints';
+import { CheckCircle2, FileDown, Plus, Save, X, XCircle } from 'lucide-react';
+import { drivesApi, eligibilityApi, reportsApi } from '../api/endpoints';
 import { useAuth } from '../context/AuthContext';
 import { useStudentData } from '../data/useStudentData';
 import { EMPTY_PROFILE, eligibilityProfile, toStudentProfile, validateProfile } from '../data/eligibilityProfile';
@@ -129,6 +129,7 @@ export default function EligibilityProfilePage() {
   const [drives, setDrives] = useState(null);
   const [result, setResult] = useState(null);
   const [checking, setChecking] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
@@ -175,6 +176,29 @@ export default function EligibilityProfilePage() {
   useEffect(() => {
     if (saved && drives) check(saved);
   }, [drives]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Builds the Placement Readiness Report PDF from the saved details and starts the download.
+  const downloadReport = async () => {
+    setDownloading(true);
+    setError('');
+    try {
+      const blob = await reportsApi.readinessPdf(toStudentProfile(user, saved), activeDrives.map(toCriteria));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `readiness-report-${user.username}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      setError(e.status === 502 || e.status === 504
+        ? 'Cannot reach the report service. Is placement-services running on port 8082?'
+        : e.message);
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   const set = (k) => (e) => { setForm((f) => ({ ...f, [k]: e.target.value })); setErrors((x) => ({ ...x, [k]: undefined })); };
 
@@ -234,13 +258,18 @@ export default function EligibilityProfilePage() {
         <Loader label="Checking eligibility…" />
       ) : result ? (
         <>
-          <div className="card p-5">
-            <p className="font-semibold text-ink">{result.summary}</p>
-            {result.skillGaps.length > 0 && (
-              <p className="mt-1 text-sm text-slate-500">
-                Skills to learn next: {result.skillGaps.slice(0, 5).map((g) => `${g.skill} (${g.drivesRequiring})`).join(', ')}
-              </p>
-            )}
+          <div className="card flex flex-wrap items-center justify-between gap-4 p-5">
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-ink">{result.summary}</p>
+              {result.skillGaps.length > 0 && (
+                <p className="mt-1 text-sm text-slate-500">
+                  Skills to learn next: {result.skillGaps.slice(0, 5).map((g) => `${g.skill} (${g.drivesRequiring})`).join(', ')}
+                </p>
+              )}
+            </div>
+            <button type="button" className="btn-secondary inline-flex shrink-0 items-center gap-2" onClick={downloadReport} disabled={downloading || !saved}>
+              <FileDown className="h-4 w-4" />{downloading ? 'Preparing PDF…' : 'Download readiness report'}
+            </button>
           </div>
           {[['Eligible', result.eligibleDrives], ['Almost there', result.nearMissDrives], ['Not yet eligible', result.otherDrives]]
             .filter(([, list]) => list.length)

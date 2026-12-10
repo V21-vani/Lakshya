@@ -95,3 +95,26 @@ export const eligibilityApi = {
   checkDrives: (student, drives) =>
     request('/api/eligibility/check-drives', { method: 'POST', auth: false, base: PLACEMENT_URL, body: { student, drives } }),
 };
+
+// ---- PDF reports (placement-services) ----
+// request() parses JSON, so the PDF is fetched directly and returned as a Blob.
+export const reportsApi = {
+  async readinessPdf(student, drives) {
+    let res;
+    try {
+      res = await fetch(new URL(PLACEMENT_URL + '/api/reports/readiness', window.location.origin), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ student, drives }),
+      });
+    } catch {
+      throw new ApiError('Cannot reach the report service. Is placement-services running on port 8082?', 0);
+    }
+    if (!res.ok) {
+      let message = `Report failed (${res.status})`;
+      try { message = (await res.json()).error || message; } catch { /* not JSON */ }
+      throw new ApiError(message, res.status);
+    }
+    return res.blob();
+  },
+};

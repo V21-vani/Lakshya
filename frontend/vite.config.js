@@ -13,6 +13,7 @@ export default defineConfig({
       '/api/jobs': 'http://localhost:8082',
       '/api/eligibility': 'http://localhost:8082',
       '/api/execution': 'http://localhost:8082',
+      '/api/reports': 'http://localhost:8082',
       '/api': 'http://localhost:8080',
     },
   },
