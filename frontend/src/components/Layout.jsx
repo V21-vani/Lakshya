@@ -1,6 +1,6 @@
 import { Suspense, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Briefcase, ClipboardCheck, Code2, LayoutDashboard, Library, ListChecks, LogOut, Menu, MessageCircleQuestion, Users, X } from 'lucide-react';
+import { BadgeCheck, Briefcase, ClipboardCheck, Code2, Globe, LayoutDashboard, Library, ListChecks, LogOut, Menu, MessageCircleQuestion, Users, X } from 'lucide-react';
 import { isStaff } from '../roles';
 import { useAuth } from '../context/AuthContext';
 import { Loader } from './ui';
@@ -19,7 +19,9 @@ const STUDENT_NAV = [
   { to: '/practice', label: 'Practice', icon: Code2 },
   { to: '/quizzes', label: 'Quizzes', icon: ListChecks },
   { to: '/hr-prep', label: 'HR Prep', icon: MessageCircleQuestion },
+  { to: '/eligibility', label: 'My Eligibility', icon: BadgeCheck },
   { to: '/drives', label: 'Placement Drives', icon: Briefcase },
+  { to: '/jobs', label: 'Job Listings', icon: Globe },
 ];
 
 function Sidebar({ open, onClose }) {

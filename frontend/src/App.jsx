@@ -14,6 +14,8 @@ const QuizzesPage = lazy(() => import('./pages/QuizzesPage'));
 const QuizTakePage = lazy(() => import('./pages/QuizTakePage'));
 const HRPrepPage = lazy(() => import('./pages/HRPrepPage'));
 const DrivesPage = lazy(() => import('./pages/DrivesPage'));
+const JobsPage = lazy(() => import('./pages/JobsPage'));
+const EligibilityProfilePage = lazy(() => import('./pages/EligibilityProfilePage'));
 const MentorDashboardPage = lazy(() => import('./pages/mentor/MentorDashboardPage'));
 const MentorStudentsPage = lazy(() => import('./pages/mentor/MentorStudentsPage'));
 const MentorContentPage = lazy(() => import('./pages/mentor/MentorContentPage'));
@@ -70,6 +72,8 @@ export default function App() {
             <Route path="/quizzes/:id" element={student(<QuizTakePage />)} />
             <Route path="/hr-prep" element={student(<HRPrepPage />)} />
             <Route path="/drives" element={student(<DrivesPage />)} />
+            <Route path="/jobs" element={student(<JobsPage />)} />
+            <Route path="/eligibility" element={student(<EligibilityProfilePage />)} />
             {/* Mentor / admin portal */}
             <Route path="/mentor" element={mentor(<MentorDashboardPage />)} />
             <Route path="/mentor/students" element={mentor(<MentorStudentsPage />)} />

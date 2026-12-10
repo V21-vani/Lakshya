@@ -9,6 +9,9 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
+      // Job listings and the eligibility engine come from placement-services; listed first so they win over /api.
+      '/api/jobs': 'http://localhost:8082',
+      '/api/eligibility': 'http://localhost:8082',
       '/api/execution': 'http://localhost:8082',
       '/api': 'http://localhost:8080',
     },
