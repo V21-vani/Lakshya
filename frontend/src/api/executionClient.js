@@ -29,7 +29,7 @@ export async function executionRequest(path, { method = 'POST', body } = {}) {
   }
 
   if (!res.ok) {
-    const message = (data && data.error) || `Request failed (${res.status})`;
+    const message = (data && (data.message || data.error)) || `Request failed (${res.status})`;
     throw new ApiError(message, res.status);
   }
   return data;
