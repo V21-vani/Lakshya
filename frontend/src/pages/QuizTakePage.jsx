@@ -6,18 +6,28 @@ import { Alert, Badge, Loader } from '../components/ui';
 
 const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
-function Intro({ quiz, questions, onStart }) {
+function Intro({ quiz, questions, error, onStart }) {
+  const noQuestions = questions.length === 0;
   return (
     <div className="card mx-auto max-w-xl p-8 text-center">
       <h1 className="text-2xl font-semibold text-ink">{quiz.title}</h1>
       <p className="mt-2 text-slate-500">{quiz.description}</p>
+      {error && <div className="mt-4 text-left"><Alert type="error">{error}</Alert></div>}
       <div className="mt-6 grid grid-cols-3 gap-3 text-sm">
         <div className="rounded-lg bg-cream-100 p-3"><p className="text-lg font-semibold text-ink">{questions.length}</p><p className="text-slate-500">Questions</p></div>
         <div className="rounded-lg bg-cream-100 p-3"><p className="text-lg font-semibold text-ink">{quiz.durationMinutes} min</p><p className="text-slate-500">Time limit</p></div>
         <div className="rounded-lg bg-cream-100 p-3"><p className="text-lg font-semibold text-ink">{quiz.passingScore ?? 0}%</p><p className="text-slate-500">To pass</p></div>
       </div>
-      <p className="mt-6 text-sm text-slate-500">The timer starts when you click Start, and the quiz submits automatically when time runs out.</p>
-      <button className="btn-primary mt-6 w-full" onClick={onStart}>Start quiz</button>
+      {noQuestions ? (
+        <p className="mt-6 text-sm text-slate-500">
+          This quiz doesn't have any questions yet. Please check back later. <Link to="/quizzes" className="underline">Back to quizzes</Link>
+        </p>
+      ) : (
+        <>
+          <p className="mt-6 text-sm text-slate-500">The timer starts when you click Start, and the quiz submits automatically when time runs out.</p>
+          <button className="btn-primary mt-6 w-full" onClick={onStart}>Start quiz</button>
+        </>
+      )}
     </div>
   );
 }
@@ -90,7 +100,7 @@ export default function QuizTakePage() {
     setPhase('submitting');
     const final = answersRef.current;
     const score = questions.reduce((n, q, i) => n + (final[i] === q.answer ? 1 : 0), 0);
-    const percent = Math.round((score / questions.length) * 100);
+    const percent = questions.length ? Math.round((score / questions.length) * 100) : 0;
     const minutes = Math.max(1, Math.round((Date.now() - startedAt.current) / 60000));
     try {
       await quizzesApi.submitAttempt(quiz.id, {
@@ -134,7 +144,7 @@ export default function QuizTakePage() {
     setPhase('running');
   };
 
-  if (phase === 'intro') return <Intro quiz={quiz} questions={questions} onStart={start} />;
+  if (phase === 'intro') return <Intro quiz={quiz} questions={questions} error={error} onStart={start} />;
   if (phase === 'submitting') return <Loader label="Submitting your answers…" />;
   if (phase === 'done') {
     return (
@@ -143,6 +153,12 @@ export default function QuizTakePage() {
         <Results quiz={quiz} questions={questions} answers={answers} score={result.score} percent={result.percent} onRetake={start} />
       </div>
     );
+  }
+
+  if (questions.length === 0) {
+    // Shouldn't happen (Start is disabled on the intro screen when there are no
+    // questions), but guard defensively rather than crashing on `questions[current]`.
+    return <Alert type="error">This quiz doesn't have any questions yet. <Link to="/quizzes" className="underline">Back to quizzes</Link></Alert>;
   }
 
   const q = questions[current];
