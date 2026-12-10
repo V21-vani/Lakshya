@@ -48,6 +48,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PATCH, "/api/problems/**", "/api/applications/*/status").hasAnyRole("MENTOR", "ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/problems/**").hasAnyRole("MENTOR", "ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/applications/drive/**", "/api/quizzes/*/attempts").hasAnyRole("MENTOR", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/quizzes/*/questions").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/quizzes/*/questions").hasAnyRole("MENTOR", "ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/api/quizzes/*/questions/*").hasAnyRole("MENTOR", "ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/quizzes/*/questions/*").hasAnyRole("MENTOR", "ADMIN")
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
