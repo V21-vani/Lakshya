@@ -30,7 +30,7 @@ export function useStudentData() {
       const [attempts, applications, history, problems] = await Promise.all([
         quizzesApi.attemptsByStudent(user.id),
         applicationsApi.byStudent(user.id),
-        executionApi.history(user.id),
+        executionApi.history(user.id).catch(() => []),
         problemsApi.list(),
       ]);
       const local = progress.get(user.id);

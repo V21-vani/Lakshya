@@ -38,6 +38,9 @@ function TestResults({ result }) {
   if (!result) {
     return <p className="text-sm text-slate-500">Run or submit your code to see test results here.</p>;
   }
+  if (!Array.isArray(result?.results)) {
+    return <Alert type="error">Unexpected response from the execution service.</Alert>;
+  }
   const label = STATUS_LABEL[result.verdict] ?? { text: result.verdict, color: 'gray' };
   return (
     <div className="space-y-3">
