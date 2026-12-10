@@ -32,6 +32,7 @@ public class SeedDataLoader implements ApplicationRunner {
     private final CodingProblemRepository problemRepository;
     private final PlacementDriveRepository driveRepository;
     private final QuizRepository quizRepository;
+    private final QuizQuestionRepository quizQuestionRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
@@ -58,16 +59,71 @@ public class SeedDataLoader implements ApplicationRunner {
         drive.setCreatedBy(admin);
         driveRepository.save(drive);
 
-        Quiz quiz = new Quiz();
-        quiz.setTitle("Java Fundamentals");
-        quiz.setDescription("OOP, collections and exceptions basics.");
-        quiz.setDurationMinutes(20);
-        quiz.setTotalQuestions(10);
-        quiz.setPassingScore(60.0);
-        quiz.setCreatedBy(admin);
-        quizRepository.save(quiz);
+        seedQuizzesAndQuestions(admin);
 
         log.info("Seeded demo data. Logins: admin / mentor1 / student1 (password: {})", DEMO_PASSWORD);
+    }
+
+    /**
+     * Reads the quiz/question content from classpath:seed/quiz_questions.json
+     * (originally hardcoded in the frontend's sampleData.js) and persists each
+     * quiz plus its questions, converting each question's options array into
+     * the stored optionsJson string via objectMapper.writeValueAsString.
+     */
+    private void seedQuizzesAndQuestions(User admin) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            ClassPathResource resource = new ClassPathResource("seed/quiz_questions.json");
+            List<SeedQuiz> seedQuizzes = mapper.readValue(
+                    resource.getInputStream(),
+                    mapper.getTypeFactory().constructCollectionType(List.class, SeedQuiz.class));
+
+            int totalQuestionsSeeded = 0;
+            for (SeedQuiz sq : seedQuizzes) {
+                Quiz quiz = new Quiz();
+                quiz.setTitle(sq.title());
+                quiz.setDescription(sq.description());
+                quiz.setDurationMinutes(sq.durationMinutes());
+                quiz.setTotalQuestions(sq.questions().size());
+                quiz.setPassingScore(sq.passingScore());
+                quiz.setCreatedBy(admin);
+                quiz = quizRepository.save(quiz);
+
+                int orderIndex = 0;
+                for (SeedQuizQuestion entry : sq.questions()) {
+                    QuizQuestion question = new QuizQuestion();
+                    question.setQuiz(quiz);
+                    question.setQuestionText(entry.questionText());
+                    question.setOptionsJson(mapper.writeValueAsString(entry.options()));
+                    question.setCorrectOptionIndex(entry.correctOptionIndex());
+                    question.setExplanation(entry.explanation());
+                    question.setOrderIndex(orderIndex++);
+                    quizQuestionRepository.save(question);
+                }
+                totalQuestionsSeeded += sq.questions().size();
+            }
+
+            log.info("Seeded {} quizzes with {} questions from quiz_questions.json", seedQuizzes.size(), totalQuestionsSeeded);
+        } catch (Exception e) {
+            log.error("Failed to seed quizzes from quiz_questions.json", e);
+        }
+    }
+
+    /** Shape of each quiz entry in classpath:seed/quiz_questions.json. */
+    private record SeedQuiz(
+            String title,
+            String description,
+            Integer durationMinutes,
+            Double passingScore,
+            List<SeedQuizQuestion> questions) {
+    }
+
+    /** Shape of each question entry in classpath:seed/quiz_questions.json. */
+    private record SeedQuizQuestion(
+            String questionText,
+            List<String> options,
+            Integer correctOptionIndex,
+            String explanation) {
     }
 
     /**
