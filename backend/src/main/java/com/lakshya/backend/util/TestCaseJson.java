@@ -1,5 +1,6 @@
 package com.lakshya.backend.util;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -27,13 +28,30 @@ public class TestCaseJson {
         }
 
         try {
-            TestCasesList wrapper = objectMapper.readValue(testCasesJson, TestCasesList.class);
+            JsonNode root = objectMapper.readTree(testCasesJson);
+
+            // Accept a bare array (no wrapper object) as well as the canonical
+            // {"testCases": [...]} shape — the frontend's own parser already
+            // tolerates both (see sampleData.js's parseTestCases).
+            if (root.isArray()) {
+                List<TestCase> cases = objectMapper.convertValue(root, new TypeReference<List<TestCase>>() {});
+                return cases != null ? cases : List.of();
+            }
+
+            TestCasesList wrapper = objectMapper.treeToValue(root, TestCasesList.class);
             return wrapper.testCases != null ? wrapper.testCases : List.of();
         } catch (Exception e) {
             return List.of();
         }
     }
 
+    /**
+     * Strips hidden test cases out of stored test-case JSON before it's sent to a student's
+     * browser. This is a security boundary, so it must fail CLOSED: any input that can't be
+     * recognized as the canonical {"testCases": [...]} shape (or a bare array of test cases)
+     * results in an empty test-case list rather than the original, possibly-hidden-containing
+     * input being passed through unchanged.
+     */
     public static String stripHidden(String testCasesJson) {
         if (testCasesJson == null) {
             return null;
@@ -41,10 +59,13 @@ public class TestCaseJson {
 
         try {
             JsonNode root = objectMapper.readTree(testCasesJson);
-            JsonNode testCasesNode = root.get("testCases");
+
+            // A bare array (no wrapper object) is a recognized shape — treat it the same as
+            // the canonical object shape rather than failing open.
+            JsonNode testCasesNode = root.isArray() ? root : root.get("testCases");
 
             if (testCasesNode == null || !testCasesNode.isArray()) {
-                return testCasesJson;
+                return "{\"testCases\":[]}";
             }
 
             ArrayNode filteredArray = objectMapper.createArrayNode();
@@ -61,7 +82,7 @@ public class TestCaseJson {
 
             return objectMapper.writeValueAsString(resultNode);
         } catch (Exception e) {
-            return testCasesJson;
+            return "{\"testCases\":[]}";
         }
     }
 

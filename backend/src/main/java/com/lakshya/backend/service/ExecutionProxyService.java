@@ -5,6 +5,7 @@ import com.lakshya.backend.dto.TestCase;
 import com.lakshya.backend.model.CodingProblem;
 import com.lakshya.backend.repository.CodingProblemRepository;
 import com.lakshya.backend.util.TestCaseJson;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -27,11 +28,17 @@ public class ExecutionProxyService {
 
     static Map<String, Object> buildRequestBody(
             Long studentId, Long problemId, String language, String sourceCode, List<TestCase> testCases) {
+        // Use a mutable map (not Map.of) because Map.of throws NPE on any null value, and a
+        // mentor-authored test case can legitimately be missing "input" or "output" if they
+        // hand-wrote the raw JSON (see TestCaseJson); normalize those to "" instead of 500ing.
         List<Map<String, Object>> testCasesPayload = testCases.stream()
-                .map(tc -> Map.<String, Object>of(
-                        "input", tc.input(),
-                        "expectedOutput", tc.output(),
-                        "hidden", tc.hidden()))
+                .map(tc -> {
+                    Map<String, Object> payload = new LinkedHashMap<>();
+                    payload.put("input", tc.input() != null ? tc.input() : "");
+                    payload.put("expectedOutput", tc.output() != null ? tc.output() : "");
+                    payload.put("hidden", tc.hidden());
+                    return payload;
+                })
                 .toList();
 
         return Map.of(

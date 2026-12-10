@@ -19,4 +19,16 @@ class ExecutionProxyServiceTest {
         assertEquals("out", tc.get(0).get("expectedOutput")); // renamed from "output"
         assertEquals(true, tc.get(0).get("hidden"));
     }
+
+    @Test void toleratesNullInputOrOutputWithoutThrowing() {
+        // A mentor-authored test case can be missing "input" or "output" (hand-written raw
+        // JSON); Map.of would NPE on a null value here, so buildRequestBody must normalize
+        // nulls instead of throwing.
+        List<TestCase> cases = List.of(new TestCase(null, null, false));
+        Map<String, Object> body = ExecutionProxyService.buildRequestBody(1L, 2L, "python", "print(1)", cases);
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> tc = (List<Map<String, Object>>) body.get("testCases");
+        assertEquals("", tc.get(0).get("input"));
+        assertEquals("", tc.get(0).get("expectedOutput"));
+    }
 }
