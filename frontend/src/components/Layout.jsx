@@ -1,6 +1,6 @@
 import { Suspense, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Briefcase, ClipboardCheck, Code2, LayoutDashboard, Library, ListChecks, LogOut, Menu, Users, X } from 'lucide-react';
+import { Briefcase, ClipboardCheck, Code2, LayoutDashboard, Library, ListChecks, LogOut, Menu, MessageCircleQuestion, Users, X } from 'lucide-react';
 import { isStaff } from '../roles';
 import { useAuth } from '../context/AuthContext';
 import { Loader } from './ui';
@@ -18,6 +18,7 @@ const STUDENT_NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/practice', label: 'Practice', icon: Code2 },
   { to: '/quizzes', label: 'Quizzes', icon: ListChecks },
+  { to: '/hr-prep', label: 'HR Prep', icon: MessageCircleQuestion },
   { to: '/drives', label: 'Placement Drives', icon: Briefcase },
 ];
 

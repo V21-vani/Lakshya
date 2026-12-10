@@ -12,6 +12,7 @@ const PracticePage = lazy(() => import('./pages/PracticePage'));
 const ProblemWorkspacePage = lazy(() => import('./pages/ProblemWorkspacePage'));
 const QuizzesPage = lazy(() => import('./pages/QuizzesPage'));
 const QuizTakePage = lazy(() => import('./pages/QuizTakePage'));
+const HRPrepPage = lazy(() => import('./pages/HRPrepPage'));
 const DrivesPage = lazy(() => import('./pages/DrivesPage'));
 const MentorDashboardPage = lazy(() => import('./pages/mentor/MentorDashboardPage'));
 const MentorStudentsPage = lazy(() => import('./pages/mentor/MentorStudentsPage'));
@@ -67,6 +68,7 @@ export default function App() {
             <Route path="/practice/:id" element={student(<ProblemWorkspacePage />)} />
             <Route path="/quizzes" element={student(<QuizzesPage />)} />
             <Route path="/quizzes/:id" element={student(<QuizTakePage />)} />
+            <Route path="/hr-prep" element={student(<HRPrepPage />)} />
             <Route path="/drives" element={student(<DrivesPage />)} />
             {/* Mentor / admin portal */}
             <Route path="/mentor" element={mentor(<MentorDashboardPage />)} />
