@@ -51,4 +51,8 @@ public class Quiz {
     @JsonIgnore
     @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Set<QuizAttempt> quizAttempts;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private Set<QuizQuestion> questions;
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { applicationsApi, quizzesApi } from '../api/endpoints';
+import { applicationsApi, executionApi, problemsApi, quizzesApi } from '../api/endpoints';
 import { useAuth } from '../context/AuthContext';
 import { progress } from './progress';
 
@@ -21,23 +21,50 @@ export function attemptPercent(attempt) {
  */
 export function useStudentData() {
   const { user } = useAuth();
-  const [state, setState] = useState({ loading: true, error: '', attempts: [], applications: [], solved: [] });
+  const [state, setState] = useState({ loading: true, error: '', attempts: [], applications: [], solved: [], solvedMap: {} });
 
   const load = useCallback(async () => {
     if (!user) return;
     setState((s) => ({ ...s, loading: true, error: '' }));
     try {
-      const [attempts, applications] = await Promise.all([
+      const [attempts, applications, history, problems] = await Promise.all([
         quizzesApi.attemptsByStudent(user.id),
         applicationsApi.byStudent(user.id),
+        executionApi.history(user.id).catch(() => []),
+        problemsApi.list(),
       ]);
       const local = progress.get(user.id);
+
+      // `history` is ordered submittedAt desc, so the first ACCEPTED submission
+      // seen per problemId is the most recent one.
+      const problemsById = new Map(problems.map((p) => [p.id, p]));
+      const latestAcceptedByProblem = new Map();
+      for (const sub of history) {
+        if (sub.verdict !== 'ACCEPTED') continue;
+        if (latestAcceptedByProblem.has(sub.problemId)) continue;
+        latestAcceptedByProblem.set(sub.problemId, sub);
+      }
+      const solvedMap = {};
+      for (const [problemId, sub] of latestAcceptedByProblem) {
+        const problem = problemsById.get(problemId);
+        if (!problem) continue;
+        solvedMap[problemId] = {
+          id: problem.id,
+          title: problem.title,
+          topic: problem.topic,
+          difficulty: problem.difficulty,
+          solvedAt: sub.submittedAt,
+          language: sub.language,
+        };
+      }
+
       setState({
         loading: false,
         error: '',
         attempts: attempts.map((a) => ({ ...a, percent: attemptPercent(a) })),
         applications: [...applications, ...Object.values(local.sampleApplications)],
-        solved: Object.values(local.solved),
+        solved: Object.values(solvedMap),
+        solvedMap,
       });
     } catch (e) {
       setState((s) => ({ ...s, loading: false, error: e.message }));

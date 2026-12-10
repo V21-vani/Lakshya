@@ -1,0 +1,138 @@
+[
+  {
+    "title": "Java Fundamentals",
+    "description": "OOP, collections and exceptions basics.",
+    "durationMinutes": 20,
+    "passingScore": 60,
+    "questions": [
+      {
+        "questionText": "Which keyword is used to inherit a class in Java?",
+        "options": ["implements", "extends", "inherits", "super"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "Which collection does NOT allow duplicate elements?",
+        "options": ["ArrayList", "LinkedList", "HashSet", "Vector"],
+        "correctOptionIndex": 2,
+        "explanation": null
+      },
+      {
+        "questionText": "What is the default value of an int field in a Java class?",
+        "options": ["null", "0", "undefined", "-1"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "Which exception is checked?",
+        "options": ["NullPointerException", "ArithmeticException", "IOException", "IllegalArgumentException"],
+        "correctOptionIndex": 2,
+        "explanation": null
+      },
+      {
+        "questionText": "Which method must a class implement to be used as a Runnable?",
+        "options": ["start()", "run()", "execute()", "call()"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "What does the `final` keyword on a class mean?",
+        "options": ["It cannot be instantiated", "It cannot be subclassed", "All methods are static", "It is immutable"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "Which of these is NOT a Java access modifier?",
+        "options": ["private", "protected", "internal", "public"],
+        "correctOptionIndex": 2,
+        "explanation": null
+      },
+      {
+        "questionText": "HashMap allows how many null keys?",
+        "options": ["None", "One", "Unlimited", "Two"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "Which statement about interfaces (Java 8+) is true?",
+        "options": ["They cannot have method bodies", "They can have default methods", "They can have constructors", "They can extend classes"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "What is the time complexity of get() on an ArrayList?",
+        "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+        "correctOptionIndex": 0,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "title": "General Aptitude & CS Fundamentals",
+    "description": "Data structures, algorithms, SQL and general CS fundamentals.",
+    "durationMinutes": 20,
+    "passingScore": 60,
+    "questions": [
+      {
+        "questionText": "What is the time complexity of binary search?",
+        "options": ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "Which data structure uses FIFO order?",
+        "options": ["Stack", "Queue", "Tree", "Graph"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "Which SQL clause filters grouped rows?",
+        "options": ["WHERE", "HAVING", "ORDER BY", "LIMIT"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "Which sorting algorithm has the best worst-case complexity?",
+        "options": ["Quick sort", "Bubble sort", "Merge sort", "Insertion sort"],
+        "correctOptionIndex": 2,
+        "explanation": null
+      },
+      {
+        "questionText": "What does HTTP status 404 mean?",
+        "options": ["Server error", "Unauthorized", "Not found", "Redirect"],
+        "correctOptionIndex": 2,
+        "explanation": null
+      },
+      {
+        "questionText": "Which is NOT an OOP principle?",
+        "options": ["Encapsulation", "Polymorphism", "Compilation", "Inheritance"],
+        "correctOptionIndex": 2,
+        "explanation": null
+      },
+      {
+        "questionText": "A primary key in a table must be…",
+        "options": ["Nullable", "Unique and not null", "A string", "Auto-incremented"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "Which traversal visits the root first?",
+        "options": ["In-order", "Post-order", "Pre-order", "Level-order"],
+        "correctOptionIndex": 2,
+        "explanation": null
+      },
+      {
+        "questionText": "What is a deadlock?",
+        "options": ["A crashed process", "Processes waiting on each other forever", "An infinite loop", "A memory leak"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      },
+      {
+        "questionText": "Which Git command creates a new branch and switches to it?",
+        "options": ["git branch -d", "git switch -c", "git merge", "git push -u"],
+        "correctOptionIndex": 1,
+        "explanation": null
+      }
+    ]
+  }
+]

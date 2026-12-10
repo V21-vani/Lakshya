@@ -1,8 +1,11 @@
 package com.lakshya.backend.controller;
 
+import com.lakshya.backend.dto.SubmitCodeRequest;
 import com.lakshya.backend.model.CodingProblem;
 import com.lakshya.backend.repository.CodingProblemRepository;
+import com.lakshya.backend.service.ExecutionProxyService;
 import com.lakshya.backend.service.UserService;
+import com.lakshya.backend.util.TestCaseJson;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -17,6 +20,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -28,6 +32,9 @@ public class ProblemController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private ExecutionProxyService executionProxyService;
 
     @Operation(
             summary = "Create a new coding problem",
@@ -61,9 +68,11 @@ public class ProblemController {
             @RequestParam(required = false) String topic) {
         if (topic != null) {
             List<CodingProblem> problems = problemRepository.findByTopic(topic);
+            problems.forEach(problem -> problem.setTestCasesJson(TestCaseJson.stripHidden(problem.getTestCasesJson())));
             return ResponseEntity.ok(problems);
         }
         List<CodingProblem> problems = problemRepository.findAllActiveOrderByCreatedDesc();
+        problems.forEach(problem -> problem.setTestCasesJson(TestCaseJson.stripHidden(problem.getTestCasesJson())));
         return ResponseEntity.ok(problems);
     }
 
@@ -79,8 +88,28 @@ public class ProblemController {
     @GetMapping("/{id}")
     public ResponseEntity<CodingProblem> getProblemById(@PathVariable Long id) {
         Optional<CodingProblem> problem = problemRepository.findById(id);
-        return problem.map(ResponseEntity::ok).orElseGet(() ->
-                ResponseEntity.notFound().build());
+        return problem.map(p -> {
+            p.setTestCasesJson(TestCaseJson.stripHidden(p.getTestCasesJson()));
+            return ResponseEntity.ok(p);
+        }).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @Operation(
+            summary = "Submit a graded solution",
+            description = "Runs the student's code against ALL test cases (including hidden ones) by " +
+                    "proxying through the backend to placement-services; the browser never sees hidden test cases."
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Execution result from placement-services"
+    )
+    @SecurityRequirement(name = "Bearer Authentication")
+    @PostMapping("/{id}/submit")
+    public ResponseEntity<Map<String, Object>> submit(@PathVariable Long id,
+                                                        @Valid @RequestBody SubmitCodeRequest request) {
+        Long studentId = userService.getCurrentUser().getId();
+        Map<String, Object> result = executionProxyService.submit(id, studentId, request);
+        return ResponseEntity.ok(result);
     }
 
     @Operation(
@@ -95,6 +124,7 @@ public class ProblemController {
     @GetMapping("/difficulty/{difficulty}")
     public ResponseEntity<List<CodingProblem>> getByDifficulty(@PathVariable String difficulty) {
         List<CodingProblem> problems = problemRepository.findByDifficulty(difficulty);
+        problems.forEach(problem -> problem.setTestCasesJson(TestCaseJson.stripHidden(problem.getTestCasesJson())));
         return ResponseEntity.ok(problems);
     }
 
@@ -116,7 +146,15 @@ public class ProblemController {
             problem.setTopic(problemDetails.getTopic());
             problem.setTimeLimit(problemDetails.getTimeLimit());
             problem.setMemoryLimit(problemDetails.getMemoryLimit());
-            problem.setTestCasesJson(problemDetails.getTestCasesJson());
+            problem.setInputFormat(problemDetails.getInputFormat());
+            problem.setOutputFormat(problemDetails.getOutputFormat());
+            problem.setConstraints(problemDetails.getConstraints());
+            // Only overwrite test cases if the caller actually sent some — otherwise a
+            // read-then-edit-then-write round trip (using the hidden-case-stripped GET
+            // response as the basis for the edit) would silently destroy hidden test cases.
+            if (problemDetails.getTestCasesJson() != null) {
+                problem.setTestCasesJson(problemDetails.getTestCasesJson());
+            }
             CodingProblem updatedProblem = problemRepository.save(problem);
             return ResponseEntity.ok(updatedProblem);
         }).orElseGet(() -> ResponseEntity.notFound().build());

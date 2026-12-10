@@ -1,4 +1,5 @@
 import { request, ApiError } from './client';
+import { executionRequest } from './executionClient';
 import { SAMPLE_DRIVES } from '../data/sampleData';
 
 // ---- Auth ----
@@ -13,6 +14,14 @@ export const problemsApi = {
   list: (topic) => request('/api/problems', { params: { topic } }),
   get: (id) => request(`/api/problems/${id}`),
   create: (problem) => request('/api/problems', { method: 'POST', body: problem }),
+  submit: (id, { language, sourceCode }) => request(`/api/problems/${id}/submit`, { method: 'POST', body: { language, sourceCode } }),
+};
+
+// ---- Code execution (placement-services) ----
+export const executionApi = {
+  run: (payload) => executionRequest('/api/execution/run', { body: payload }),
+  history: (studentId) => executionRequest(`/api/execution/history/${studentId}`, { method: 'GET' }),
+  stats: (studentId) => executionRequest(`/api/execution/stats/${studentId}`, { method: 'GET' }),
 };
 
 // ---- Quizzes ----
@@ -27,6 +36,10 @@ export const quizzesApi = {
   attemptsByStudent: (studentId) => request(`/api/quizzes/student/${studentId}/attempts`),
   attemptsByQuiz: (quizId) => request(`/api/quizzes/${quizId}/attempts`),
   create: (quiz) => request('/api/quizzes', { method: 'POST', body: quiz }),
+  getQuestions: (quizId) => request(`/api/quizzes/${quizId}/questions`),
+  createQuestion: (quizId, q) => request(`/api/quizzes/${quizId}/questions`, { method: 'POST', body: q }),
+  updateQuestion: (quizId, id, q) => request(`/api/quizzes/${quizId}/questions/${id}`, { method: 'PATCH', body: q }),
+  deleteQuestion: (quizId, id) => request(`/api/quizzes/${quizId}/questions/${id}`, { method: 'DELETE' }),
 };
 
 // ---- Applications ----
@@ -35,6 +48,15 @@ export const applicationsApi = {
   byStudent: (studentId) => request(`/api/applications/student/${studentId}`),
   byDrive: (driveId) => request(`/api/applications/drive/${driveId}`),
   updateStatus: (id, status) => request(`/api/applications/${id}/status`, { method: 'PATCH', params: { status } }),
+};
+
+// ---- HR question bank ----
+export const hrApi = {
+  list: (category) => request('/api/hr-questions', { params: { category } }),
+  get: (id) => request(`/api/hr-questions/${id}`),
+  create: (q) => request('/api/hr-questions', { method: 'POST', body: q }),
+  update: (id, q) => request(`/api/hr-questions/${id}`, { method: 'PATCH', body: q }),
+  delete: (id) => request(`/api/hr-questions/${id}`, { method: 'DELETE' }),
 };
 
 // ---- Placement drives ----

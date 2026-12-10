@@ -1,0 +1,158 @@
+[
+  {
+    "question": "Tell me about yourself.",
+    "category": "INTRODUCTION",
+    "guidance": "This is almost always the opener, and the interviewer isn't after your biography — they're checking whether you can summarize yourself clearly and confidently, pick out details relevant to the job, and set a direction for the rest of the conversation.",
+    "answerPointers": "- Keep it under 90 seconds; lead with your current status (final-year, branch, college) in one line\n- Pick 2-3 highlights (a project, an internship, a skill) that connect to the role you're interviewing for\n- Close with what you're looking for next, so the interviewer has a natural follow-up thread\n- Avoid reading out your entire resume chronologically — that's what the resume is for"
+  },
+  {
+    "question": "Walk me through your academic journey and why you chose this field of study.",
+    "category": "INTRODUCTION",
+    "guidance": "The interviewer wants to see whether your choices had any reasoning behind them, or whether you drifted into this field by default — genuine motivation usually predicts better engagement on the job.",
+    "answerPointers": "- Mention the decision point (after 10th/12th, or a specific moment) that nudged you toward this stream\n- Connect at least one subject or project you enjoyed to a skill the role actually needs\n- It's fine to admit the choice wasn't fully planned, as long as you show you've since found real interest in it\n- Avoid a purely defensive tone ('everyone in my family does this') with nothing more to add"
+  },
+  {
+    "question": "What do you do outside of academics — any hobbies or activities you're passionate about?",
+    "category": "INTRODUCTION",
+    "guidance": "This is a low-pressure way for the interviewer to see a bit of your personality, check for well-roundedness, and sometimes gauge soft skills like discipline or teamwork through non-academic pursuits.",
+    "answerPointers": "- Pick one or two genuine interests rather than a long list\n- Where possible, tie the hobby to a transferable trait (e.g., a team sport showing collaboration, a solo hobby showing discipline)\n- Be ready for a natural follow-up question about it — don't claim something you can't discuss further\n- Keep it brief; this question is a warm-up, not the main event"
+  },
+  {
+    "question": "What would you say is your greatest strength, and how has it helped you in a real situation?",
+    "category": "STRENGTHS_WEAKNESSES",
+    "guidance": "The interviewer is testing whether you actually know your own strengths or are just naming generic buzzwords — the follow-up for a concrete example is where genuine self-awareness shows (or doesn't).",
+    "answerPointers": "- Choose a strength that's actually relevant to the role, not just the first adjective that comes to mind\n- Immediately back it with a short, specific example — a project, a fest, an internship task\n- State the outcome or impact of using that strength, however small\n- One well-explained strength beats a list of five unsupported ones"
+  },
+  {
+    "question": "What is one weakness you're actively working to improve?",
+    "category": "STRENGTHS_WEAKNESSES",
+    "guidance": "This checks honesty and self-awareness, and specifically whether you can own a real shortcoming without either oversharing something disqualifying or giving a fake 'strength in disguise' answer.",
+    "answerPointers": "- Pick something real but not role-critical (e.g., 'I used to avoid public speaking' not 'I often miss deadlines' for a role with strict deadlines)\n- Describe one concrete step you've taken to work on it, not just that you're 'aware of it'\n- Show some evidence of progress, even if it's still in progress\n- Avoid the clichéd 'I'm a perfectionist' answer with no real substance behind it"
+  },
+  {
+    "question": "How would your closest friends or project teammates describe you in three words?",
+    "category": "STRENGTHS_WEAKNESSES",
+    "guidance": "Asking for someone else's perspective is a way to get past rehearsed self-descriptions and see if your self-image matches how you actually come across to people who've worked with you.",
+    "answerPointers": "- Choose words you could support with a quick anecdote if asked\n- Try to reflect a mix — not three versions of the same trait\n- It's fine to add a one-line reason for each word rather than just listing them\n- Stay consistent with what you've already said about your strengths earlier in the conversation"
+  },
+  {
+    "question": "Describe a time you had to work with a difficult team member. How did you handle it?",
+    "category": "BEHAVIORAL",
+    "guidance": "Conflict is inevitable in any workplace; the interviewer wants to know whether you handle it maturely and constructively, or whether you escalate, avoid, or blame.",
+    "answerPointers": "- Use a real situation (a group project, a hackathon, a club event) with enough detail to sound genuine\n- Briefly explain what made the teammate difficult, without being harsh or naming/blaming excessively\n- Focus most of the answer on what YOU did to resolve or work around it\n- End with the outcome and, ideally, something you learned about working with different personalities"
+  },
+  {
+    "question": "Tell me about a time you failed at something. What did you learn?",
+    "category": "BEHAVIORAL",
+    "guidance": "This probes resilience and growth mindset — can you acknowledge a genuine setback, take responsibility for your part in it, and show that you actually changed something afterward?",
+    "answerPointers": "- Pick a real, specific failure with real stakes, not a trivial or fake one\n- Briefly explain what went wrong and your role in it, without excessive self-blame or excuse-making\n- Spend the most time on the lesson and the concrete change you made afterward\n- If possible, mention a later situation where that lesson actually helped"
+  },
+  {
+    "question": "Give an example of a time you took initiative without being asked.",
+    "category": "BEHAVIORAL",
+    "guidance": "Employers value people who spot gaps and act rather than waiting for instructions; this question checks for proactive behavior versus a purely task-following mindset.",
+    "answerPointers": "- Choose an example where you genuinely identified a need or opportunity yourself\n- Explain briefly why you decided to act rather than wait or ask permission\n- Describe the action taken and its result, even if the result was modest\n- Keep the framing about contribution, not about seeking credit"
+  },
+  {
+    "question": "Describe a situation where you had to manage multiple deadlines at once.",
+    "category": "BEHAVIORAL",
+    "guidance": "This is a time-management and prioritization check — campus roles often involve juggling training, projects, and onboarding tasks simultaneously, so the interviewer wants evidence you can organize yourself under pressure.",
+    "answerPointers": "- Briefly set up the competing deadlines (e.g., exams, a project submission, a part-time commitment)\n- Explain how you prioritized — what criteria you used to decide what came first\n- Mention any tools or habits you used (lists, calendars, breaking tasks down)\n- Close with how it worked out, and anything you'd do differently next time"
+  },
+  {
+    "question": "If you disagreed with your manager's decision on a task, what would you do?",
+    "category": "SITUATIONAL",
+    "guidance": "This tests whether you can voice disagreement respectfully and constructively, versus either silently complying against your judgment or being confrontational.",
+    "answerPointers": "- Start by saying you'd first make sure you understand the manager's reasoning before pushing back\n- Describe raising your concern privately and professionally, with reasons rather than just opinion\n- Acknowledge that after that conversation, you'd generally follow the final call since the manager has more context\n- Avoid extremes — neither 'I'd never question my manager' nor 'I'd insist on my way'"
+  },
+  {
+    "question": "Suppose you're assigned a project with unclear requirements and a tight deadline. How would you proceed?",
+    "category": "SITUATIONAL",
+    "guidance": "This checks problem-solving under ambiguity — a very real first-job scenario — and whether you default to guessing blindly, freezing up, or taking a structured approach to get clarity.",
+    "answerPointers": "- Mention clarifying the most critical unknowns with whoever assigned the task, as early as possible\n- Talk about breaking the work into smaller pieces and starting with what IS clear\n- Mention flagging early if the deadline genuinely looks unrealistic, rather than staying silent until the end\n- Show a balance of being resourceful on your own and knowing when to ask for help"
+  },
+  {
+    "question": "If you noticed a colleague taking credit for your work, how would you respond?",
+    "category": "SITUATIONAL",
+    "guidance": "This probes professionalism and conflict-handling in a sensitive scenario — the interviewer wants to see fairness-mindedness without vindictiveness or passive silence.",
+    "answerPointers": "- Describe addressing it directly and calmly with the colleague first, rather than going straight to a manager\n- If it continued, mention escalating factually and without personal attacks, focused on setting the record straight\n- Emphasize keeping the tone professional rather than emotional\n- Avoid suggesting you'd simply let it go forever or retaliate informally"
+  },
+  {
+    "question": "Why do you want to work for our company specifically?",
+    "category": "COMPANY_FIT",
+    "guidance": "The interviewer is checking whether you've actually researched the company or are giving the same generic answer to every interviewer this placement season.",
+    "answerPointers": "- Reference something specific about the company — its products, domain, recent growth, or work culture\n- Connect that specific thing to what you personally want from your first job\n- It's fine to mention practical factors (training program, learning curve, brand) alongside genuine interest\n- Avoid answers that would apply word-for-word to any other company in the same drive"
+  },
+  {
+    "question": "What do you know about our company's products or industry?",
+    "category": "COMPANY_FIT",
+    "guidance": "This is a direct check on preparation — did you actually look up the company before walking in, which signals how seriously you're taking this opportunity.",
+    "answerPointers": "- Mention the core product/service area and roughly who the company serves\n- If you know it, reference one recent development, project type, or technology they work with\n- Connect it back to why that domain interests you or matches your skills\n- It's okay to be honest about the depth of your research, but have at least the basics covered before the interview"
+  },
+  {
+    "question": "How do you see yourself contributing to our team in the first six months?",
+    "category": "COMPANY_FIT",
+    "guidance": "This gauges realistic expectations — whether you understand that a fresher's early months are mostly about learning and small contributions, not about making grand claims.",
+    "answerPointers": "- Acknowledge that the early months would likely involve ramping up, learning tools/processes, and understanding the codebase or workflows\n- Mention specific skills you already bring that could add value early (a tech stack, a certification, a project)\n- Show willingness to take on small tasks well rather than promising to 'transform' the team immediately\n- Keep it grounded and specific rather than vague or overly ambitious"
+  },
+  {
+    "question": "Where do you see yourself in the next five years?",
+    "category": "CAREER_GOALS",
+    "guidance": "This checks whether you have any direction at all, and whether that direction is realistically compatible with staying and growing at this company rather than planning to leave immediately.",
+    "answerPointers": "- Describe a plausible growth path (e.g., deepening technical expertise, moving into a particular specialization or eventually a lead role)\n- Connect it to skills or experiences this company could reasonably help you build\n- It's fine to be a little flexible/open rather than overly rigid about the exact title or timeline\n- Avoid saying anything that implies you're using this job only as a brief stepping stone (e.g., immediate plans for further study abroad)"
+  },
+  {
+    "question": "What kind of role or work excites you the most, and why?",
+    "category": "CAREER_GOALS",
+    "guidance": "The interviewer is trying to match your genuine interests against the actual role on offer, to avoid hiring someone who will be unhappy or disengaged in the position.",
+    "answerPointers": "- Be specific about the type of work (e.g., backend development, data analysis, client-facing work) rather than a vague 'I like challenges'\n- Explain why that type of work energizes you, ideally with a small example from coursework or a project\n- Make sure what excites you reasonably overlaps with what the role actually involves\n- If there's a gap between your stated interest and the role, be ready to explain how you'd still thrive in it"
+  },
+  {
+    "question": "Why are you looking to start your career in this particular domain/field?",
+    "category": "CAREER_GOALS",
+    "guidance": "This checks for a genuine 'why' behind your domain choice versus simply applying everywhere during placement season without real direction.",
+    "answerPointers": "- Trace the interest back to something concrete — a course, project, internship, or exposure that pulled you in\n- Mention what specifically about the domain keeps you motivated to keep learning in it\n- Connect it honestly to the role being offered, even if the domain fit isn't a perfect 100%\n- Avoid an answer that sounds purely opportunistic ('this is just the first company that visited campus')"
+  },
+  {
+    "question": "This role requires signing a service agreement/bond for a fixed period. Are you comfortable with that?",
+    "category": "HR_POLICY",
+    "guidance": "Many tier-3 campus offers include a retention bond, and the interviewer is checking whether you understand and genuinely accept this condition now, rather than raising objections after accepting the offer.",
+    "answerPointers": "- Confirm you understand bonds are a standard part of many fresher offers in this industry, not unusual\n- State clearly whether you're comfortable with the specific duration and terms being discussed\n- If unsure, it's fine to ask for the exact bond amount, duration, and conditions for breaking it before committing\n- Avoid appearing evasive — a direct, informed answer is better than a vague 'I'll think about it'"
+  },
+  {
+    "question": "Are you willing to relocate to any of our office locations across India?",
+    "category": "HR_POLICY",
+    "guidance": "Many entry-level postings are location-flexible on the company's side, so this checks whether your personal constraints (family, finances, preference) would conflict with that flexibility before an offer is extended.",
+    "answerPointers": "- Give a direct, honest answer rather than a non-committal one — it affects whether you even stay in the process\n- If you have real constraints (location, family), it's okay to mention them along with how firm or flexible they are\n- If you are flexible, say so clearly and confidently — this is often seen as a plus for freshers\n- Avoid agreeing just to get through the interview if you know relocation is truly not feasible for you"
+  },
+  {
+    "question": "This job involves rotational shifts, including night shifts. How do you feel about that?",
+    "category": "HR_POLICY",
+    "guidance": "Shift-based roles are common in support, operations, and service-delivery functions; the interviewer wants to confirm you understand the lifestyle impact and aren't going to struggle or quit soon after joining.",
+    "answerPointers": "- Acknowledge you understand what rotational/night shifts typically involve in practice\n- Address genuinely whether this is workable for you (health, commute, family situation) rather than just saying yes reflexively\n- Mention any relevant experience adjusting to irregular schedules, if you have any (hostel life, competitive exam prep, part-time work)\n- Being honest here saves both sides trouble later — a confident, informed yes is better than a hesitant one"
+  },
+  {
+    "question": "What are your salary expectations for this role?",
+    "category": "SALARY_EXPECTATIONS",
+    "guidance": "For a fresher, this is less about negotiating a specific number and more about checking whether your expectations are realistic for your experience level and the local/industry standard, and whether you've done any homework.",
+    "answerPointers": "- Research the typical CTC range for this role, company tier, and location beforehand so you're not guessing blindly\n- It's fine to say you're flexible and open to the company's standard fresher package, especially in a first job\n- If pushed for a number, give a reasonable range rather than a single rigid figure\n- Avoid either lowballing yourself out of nervousness or quoting a number with no basis in market reality"
+  },
+  {
+    "question": "Our offered package includes a variable/performance-linked component on top of the fixed pay — how do you feel about that structure?",
+    "category": "SALARY_EXPECTATIONS",
+    "guidance": "Many fresher CTCs split pay into fixed and variable parts; this checks whether you understand that the full advertised CTC isn't guaranteed take-home, and whether you're comfortable with pay partly depending on performance.",
+    "answerPointers": "- Show that you understand the difference between fixed and variable pay, and that variable pay isn't guaranteed\n- State that you're comfortable being evaluated on performance, as long as the criteria are clear and fair\n- It's reasonable to ask what percentage is variable and what typically determines the payout\n- Avoid acting as if you expect the full CTC figure to always be guaranteed take-home"
+  },
+  {
+    "question": "Do you have any questions for us?",
+    "category": "CLOSING",
+    "guidance": "This closing question checks genuine interest and preparation — candidates with no questions at all can come across as disengaged, while thoughtful questions show you're evaluating the fit seriously too.",
+    "answerPointers": "- Always have at least one or two questions ready — never say 'no, I'm good'\n- Good options: the training/onboarding process, day-to-day team structure, growth path, or what success looks like in the role\n- Avoid asking something easily found on the company's website or job posting\n- Keep questions genuinely curious rather than ones designed purely to impress"
+  },
+  {
+    "question": "Is there anything else you'd like to add that we haven't covered today?",
+    "category": "CLOSING",
+    "guidance": "This gives you one last chance to reinforce your candidacy; the interviewer is seeing whether you can close strong and leave a clear, positive final impression rather than trailing off awkwardly.",
+    "answerPointers": "- Use this to briefly reinforce one strength or point that fits the role, if it wasn't fully covered earlier\n- Thank the interviewer for their time and reiterate genuine interest in the role\n- Keep it short — this isn't an invitation to restart your whole introduction\n- It's also completely fine to simply say you feel the conversation covered everything well, if that's true"
+  }
+]
