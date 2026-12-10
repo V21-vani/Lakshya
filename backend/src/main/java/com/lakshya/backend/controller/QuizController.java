@@ -52,6 +52,7 @@ public class QuizController {
     @PostMapping
     public ResponseEntity<Quiz> createQuiz(@RequestBody Quiz quiz) {
         quiz.setCreatedBy(userService.getCurrentUser());
+        quiz.setTotalQuestions(0);
         Quiz savedQuiz = quizRepository.save(quiz);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedQuiz);
     }
