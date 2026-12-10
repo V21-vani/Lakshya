@@ -67,3 +67,9 @@ export const jobsApi = {
       params: { query, location, datePosted, remoteOnly: remoteOnly ? 'true' : undefined },
     }),
 };
+
+// ---- Eligibility engine (placement-services) ----
+export const eligibilityApi = {
+  checkDrives: (student, drives) =>
+    request('/api/eligibility/check-drives', { method: 'POST', auth: false, base: PLACEMENT_URL, body: { student, drives } }),
+};
