@@ -33,6 +33,7 @@ public class SeedDataLoader implements ApplicationRunner {
     private final PlacementDriveRepository driveRepository;
     private final QuizRepository quizRepository;
     private final QuizQuestionRepository quizQuestionRepository;
+    private final HRQuestionRepository hrQuestionRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
@@ -60,6 +61,8 @@ public class SeedDataLoader implements ApplicationRunner {
         driveRepository.save(drive);
 
         seedQuizzesAndQuestions(admin);
+
+        seedHrQuestions(admin);
 
         log.info("Seeded demo data. Logins: admin / mentor1 / student1 (password: {})", DEMO_PASSWORD);
     }
@@ -174,6 +177,43 @@ public class SeedDataLoader implements ApplicationRunner {
             Integer timeLimit,
             Integer memoryLimit,
             List<TestCase> testCases) {
+    }
+
+    /**
+     * Reads the ~25 HR interview questions from classpath:seed/hr_questions.json
+     * and persists each one as an HRQuestion, covering all 9 categories the
+     * frontend filters by.
+     */
+    private void seedHrQuestions(User admin) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            ClassPathResource resource = new ClassPathResource("seed/hr_questions.json");
+            List<SeedHrQuestion> seedHrQuestions = mapper.readValue(
+                    resource.getInputStream(),
+                    mapper.getTypeFactory().constructCollectionType(List.class, SeedHrQuestion.class));
+
+            for (SeedHrQuestion sq : seedHrQuestions) {
+                HRQuestion hrQuestion = new HRQuestion();
+                hrQuestion.setQuestion(sq.question());
+                hrQuestion.setCategory(sq.category());
+                hrQuestion.setGuidance(sq.guidance());
+                hrQuestion.setAnswerPointers(sq.answerPointers());
+                hrQuestion.setCreatedBy(admin);
+                hrQuestionRepository.save(hrQuestion);
+            }
+
+            log.info("Seeded {} HR questions from hr_questions.json", seedHrQuestions.size());
+        } catch (Exception e) {
+            log.error("Failed to seed HR questions from hr_questions.json", e);
+        }
+    }
+
+    /** Shape of each entry in classpath:seed/hr_questions.json. */
+    private record SeedHrQuestion(
+            String question,
+            String category,
+            String guidance,
+            String answerPointers) {
     }
 
     private User user(String username, String email, String role, String hash, boolean profileCompleted) {
