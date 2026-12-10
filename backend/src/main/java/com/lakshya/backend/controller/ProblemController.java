@@ -146,7 +146,15 @@ public class ProblemController {
             problem.setTopic(problemDetails.getTopic());
             problem.setTimeLimit(problemDetails.getTimeLimit());
             problem.setMemoryLimit(problemDetails.getMemoryLimit());
-            problem.setTestCasesJson(problemDetails.getTestCasesJson());
+            problem.setInputFormat(problemDetails.getInputFormat());
+            problem.setOutputFormat(problemDetails.getOutputFormat());
+            problem.setConstraints(problemDetails.getConstraints());
+            // Only overwrite test cases if the caller actually sent some — otherwise a
+            // read-then-edit-then-write round trip (using the hidden-case-stripped GET
+            // response as the basis for the edit) would silently destroy hidden test cases.
+            if (problemDetails.getTestCasesJson() != null) {
+                problem.setTestCasesJson(problemDetails.getTestCasesJson());
+            }
             CodingProblem updatedProblem = problemRepository.save(problem);
             return ResponseEntity.ok(updatedProblem);
         }).orElseGet(() -> ResponseEntity.notFound().build());
