@@ -267,7 +267,7 @@ function QuizQuestionsPanel({ quiz }) {
       {editing ? (
         <div className="rounded-xl border border-cream-200 p-4">
           <h3 className="mb-3 text-sm font-semibold text-ink">{editing === 'new' ? 'Add question' : 'Edit question'}</h3>
-          <QuestionForm quizId={quiz.id} initial={editing === 'new' ? null : editing} onSaved={handleSaved} onCancel={() => setEditing(null)} />
+          <QuestionForm key={editing === 'new' ? 'new' : editing.id} quizId={quiz.id} initial={editing === 'new' ? null : editing} onSaved={handleSaved} onCancel={() => setEditing(null)} />
         </div>
       ) : (
         !loading && <button type="button" className="btn-secondary" onClick={() => setEditing('new')}><Plus className="h-4 w-4" />Add question</button>
