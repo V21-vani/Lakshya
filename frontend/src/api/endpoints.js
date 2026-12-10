@@ -55,3 +55,21 @@ export const drivesApi = {
     }
   },
 };
+
+// ---- Live job listings (JSearch, served by placement-services on port 8082) ----
+// In dev, Vite proxies /api/jobs there. Set VITE_PLACEMENT_URL when it runs elsewhere.
+const PLACEMENT_URL = import.meta.env.VITE_PLACEMENT_URL ?? '';
+export const jobsApi = {
+  search: ({ query, location, datePosted, remoteOnly }) =>
+    request('/api/jobs/search', {
+      auth: false,
+      base: PLACEMENT_URL,
+      params: { query, location, datePosted, remoteOnly: remoteOnly ? 'true' : undefined },
+    }),
+};
+
+// ---- Eligibility engine (placement-services) ----
+export const eligibilityApi = {
+  checkDrives: (student, drives) =>
+    request('/api/eligibility/check-drives', { method: 'POST', auth: false, base: PLACEMENT_URL, body: { student, drives } }),
+};
